@@ -33,5 +33,5 @@ model = Dinov3_Sat.from_pretrained("MVRL/dinov3-vitl16-pretrain-sat493m")
 image = torch.rand(1, 3, 256, 256)  # RGB in [0, 1]
 with torch.no_grad():
     out = model(model.transform(image, 224))
-print(out.pooler_output.shape)
+print(out.pooler_output.shape)  # torch.Size([1, 1024])
 ```
