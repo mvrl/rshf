@@ -15,3 +15,20 @@ Citation:
   organization={PMLR}
 }
 ```
+
+### Load
+
+SINR location encoder (species range model, 1000 presence points per class). Each example runs as-is; replace the random inputs with your data.
+
+#### Location
+
+```python
+import torch
+from rshf.sinr import SINR, preprocess_locs
+
+model = SINR.from_pretrained("MVRL/sinr-location-encoder-1000-cls")
+locs = torch.tensor([[-90.2, 38.6]])  # (lon, lat) in degrees
+with torch.no_grad():
+    emb = model(preprocess_locs(locs), return_feats=True)
+print(emb.shape)  # torch.Size([1, 256])
+```

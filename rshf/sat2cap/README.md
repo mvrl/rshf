@@ -14,3 +14,25 @@ Citation:
   year={2024}
 }
 ```
+
+### Load
+
+Sat2Cap overhead-image encoder, via `transformers`. Each example runs as-is; replace the random inputs with your data.
+
+#### Overhead image
+
+```python
+import numpy as np
+from PIL import Image
+image = Image.fromarray(np.random.randint(0, 255, (256, 256, 3), dtype=np.uint8))  # your image here
+import torch
+from rshf.clip import CLIPProcessor
+from rshf.sat2cap import Sat2Cap
+
+model = Sat2Cap.from_pretrained("MVRL/Sat2Cap")
+processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+with torch.no_grad():
+    out = model(**processor(images=image, return_tensors="pt"))
+print(out.image_embeds.shape)  # torch.Size([1, 512]), in CLIP's embedding space
+# out.pooler_output is the 768-d feature before the projection (what older rshf versions returned).
+```
