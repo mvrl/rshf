@@ -1,4 +1,7 @@
+import inspect
+
 import open_clip
+import torch
 import torchaudio
 from torchvision import transforms
 from transformers import CLIPVisionModelWithProjection, ClapAudioModelWithProjection, ClapProcessor, PretrainedConfig
@@ -93,11 +96,31 @@ class TaxaBind:
         return ClapAudioModelWithProjection.from_pretrained(self.config.audio_encoder)
     
     def process_audio(self, track, sr):
-        processor = ClapProcessor.from_pretrained(self.config.get_audio_processor)
-        track = track.mean(axis=0)
+        """Prepare audio for the audio encoder.
+
+        Args:
+            track: waveform as a tensor or array, either (samples,) or (channels, samples).
+                Multi-channel audio is averaged to mono.
+            sr: sample rate of ``track`` in Hz. It is resampled to ``audio_sample_rate``.
+        """
+        # The Hub config (MVRL/taxabind-config) names this field `audio_processor`;
+        # older configs used `get_audio_processor`.
+        name = getattr(self.config, "audio_processor", None) or getattr(self.config, "get_audio_processor", None)
+        processor = ClapProcessor.from_pretrained(name)
+        track = torch.as_tensor(track, dtype=torch.float32)
+        if track.dim() > 1:
+            track = track.mean(dim=0)
         track = torchaudio.functional.resample(track, orig_freq=sr, new_freq=self.config.audio_sample_rate)
-        output = processor(audios=track, sampling_rate=self.config.audio_sample_rate, max_length_s=self.config.audio_max_length_s, return_tensors="pt",padding=self.config.audio_padding,truncation=self.config.audio_truncation)
-        return output
+        # transformers renamed the processor argument from `audios` to `audio`.
+        audio_arg = "audio" if "audio" in inspect.signature(processor.__call__).parameters else "audios"
+        return processor(
+            **{audio_arg: track.numpy()},
+            sampling_rate=self.config.audio_sample_rate,
+            max_length_s=self.config.audio_max_length_s,
+            return_tensors="pt",
+            padding=self.config.audio_padding,
+            truncation=self.config.audio_truncation,
+        )
     
     def get_audio_processor(self):
         return self.process_audio
