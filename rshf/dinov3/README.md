@@ -13,7 +13,7 @@ model = DINOv3.from_pretrained("facebook/dinov3-vitb16-pretrain-lvd1689m")  # or
 image = torch.rand(1, 3, 256, 256)  # RGB in [0, 1]
 with torch.no_grad():
     out = model(model.transform(image, 224))
-print(out.pooler_output.shape)
+print(out.pooler_output.shape)  # torch.Size([1, 768]) for ViT-B/16
 ```
 
 ### Citation
