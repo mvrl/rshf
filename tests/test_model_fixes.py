@@ -32,10 +32,35 @@ class ScaleMAEResolutionTests(unittest.TestCase):
 
 
 class Sat2CapTests(unittest.TestCase):
-    def test_keeps_projection(self):
-        from transformers import CLIPVisionModelWithProjection
+    @classmethod
+    def setUpClass(cls):
+        from transformers import CLIPVisionConfig, CLIPVisionModel
         from rshf.sat2cap import Sat2Cap
-        self.assertIs(Sat2Cap, CLIPVisionModelWithProjection)
+        config = CLIPVisionConfig(hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                  num_attention_heads=4, image_size=32, patch_size=8, projection_dim=16)
+        torch.manual_seed(0)
+        cls.model = Sat2Cap(config).eval()
+        cls.old = CLIPVisionModel(config).eval()
+        getattr(cls.old, "vision_model", cls.old).load_state_dict(cls.model.vision_model.state_dict())
+        cls.x = torch.randn(2, 3, 32, 32)
+
+    def test_projected_embedding(self):
+        with torch.no_grad():
+            out = self.model(pixel_values=self.x)
+        self.assertEqual(out.image_embeds.shape, (2, 16))
+        self.assertTrue(torch.allclose(out.image_embeds, self.model.visual_projection(out.pooler_output)))
+
+    def test_old_fields_unchanged(self):
+        with torch.no_grad():
+            new, old = self.model(pixel_values=self.x), self.old(pixel_values=self.x)
+            new_tuple = self.model(pixel_values=self.x, return_dict=False)
+        self.assertTrue(torch.allclose(new.pooler_output, old.pooler_output))
+        self.assertTrue(torch.allclose(new.last_hidden_state, old.last_hidden_state))
+        self.assertTrue(torch.allclose(new_tuple[1], old.pooler_output))  # same tuple position as before
+
+    def test_old_attribute_names(self):
+        self.assertIs(self.model.encoder, self.model.vision_model.encoder)
+        self.assertIs(self.model.embeddings, self.model.vision_model.embeddings)
 
 
 class FakeProcessor:
