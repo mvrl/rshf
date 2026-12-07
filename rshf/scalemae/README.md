@@ -1,6 +1,6 @@
 ## ScaleMAE
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2212.14532 \
 GitHub: https://github.com/bair-climate-initiative/scale-mae \

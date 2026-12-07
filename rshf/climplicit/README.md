@@ -1,5 +1,7 @@
 ## Climplicit
 
+### Citation
+
 Arxiv: https://arxiv.org/abs/2504.05089 \
 GitHub: https://github.com/ecovision-uzh/climplicit \
 Project page: https://ecovision-uzh.github.io/climplicit/ \

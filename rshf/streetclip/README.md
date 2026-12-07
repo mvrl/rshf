@@ -1,6 +1,6 @@
 ## StreetCLIP
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2302.00275 \
 Citation:

@@ -7,6 +7,16 @@
 rshf loads remote sensing models into PyTorch. Use an architecture
 name to select the implementation and a checkpoint ID to select its weights.
 
+### Scope
+rshf loads pretrained **encoders** that turn data into **embeddings**. The focus is geospatial data: overhead imagery, locations, and data tied to a place (ground-level photos, audio, species, text). It also includes a small set of general-purpose encoders that are commonly used alongside the geospatial ones.
+
+A model belongs in rshf if:
+- it is an encoder that outputs embeddings (not a generative model, and not a model built for one task such as segmentation, detection or retrieval);
+- it has published weights and a paper or model card;
+- it does not add a heavy dependency to the core install.
+
+General-purpose encoders should be thin wrappers around `transformers`, `open_clip` or `timm`, added when people actually use them as baselines or building blocks. Training code and datasets are out of scope.
+
 ### Installation
 
 ```bash
@@ -45,33 +55,361 @@ TaxaBind, use configuration-based construction. [Model loading guide](https://rs
 GT-Loc embeds images, times, and coordinates. Load the authors’ release with
 `rshf.from_pretrained("gtloc", "dshatwell23/gtloc")`. [GT-Loc examples and license](./rshf/gtloc/README.md)
 
-### Citations
+### Models
 
-|Model Type|Venue|Citation|
-|----------|-----|--------|
-|BioCLIP|CVPR'24|[link](./rshf/bioclip/README.md)
-|Climplicit|ICLRW'25|[link](./rshf/climplicit/README.md)
-|CLIP|ICML'21|[link](./rshf/clip/README.md)
-|CROMA|NeurIPS'23|[link](./rshf/croma/README.md)
-|DinoV3 Sat||[link](./rshf/dinov3_sat/README.md)
-|GeoCLAP|BMVC'23|[link](./rshf/geoclap/README.md)
-|GeoCLIP|NeurIPS'23|[link](./rshf/geoclip/README.md)
-|GT-Loc|ICCV'25|[link](./rshf/gtloc/README.md)
-|Presto||[link](./rshf/presto/README.md)
-|Prithvi||[link](./rshf/prithvi/README.md)
-|ProM3E|CVPR'26|[link](./rshf/prom3e/README.md)
-|RANGE|CVPR'25|[link](./rshf/range/README.md)
-|RCME|ICCV'25|[link](./rshf/rcme/README.md)
-|RemoteCLIP|TGRS'23|[link](./rshf/remoteclip/README.md)
-|RVSA|TGRS'22|[link](./rshf/rvsa/README.md)
-|Sat2Cap|EarthVision'24|[link](./rshf/sat2cap/README.md)
-|SatClip|AAAI'25|[link](./rshf/satclip/README.md)
-|SatMAE|NeurIPS'22|[link](./rshf/satmae/README.md)
-|SatMAE++|CVPR'24|[link](./rshf/satmaepp/README.md)
-|ScaleMAE|ICCV'23|[link](./rshf/scalemae/README.MD)
-|SenCLIP|WACV'25|[link](./rshf/senclip/README.md)
-|SigLIP 2|arXiv'25|[link](./rshf/siglip2/README.md)
-|SINR|ICML'23|[link](./rshf/sinr/README.md)
-|StreetCLIP||[link](./rshf/streetclip/README.md)
-|TaxaBind|WACV'25|[link](./rshf/taxabind/README.md)
+Each row lists the inputs rshf can embed with that model; click a check mark for the model's page. **(✓)** means the paper's model also takes that input, but rshf does not load that encoder yet. To cite a model, click **cite** in its row, see [Citing](#citing) below, or use [CITATIONS.bib](./CITATIONS.bib).
+
+#### Geospatial encoders
+
+|Model|Overhead image|Ground image|Location|Text|Audio|Other|Venue|Citation|
+|---|:-:|:-:|:-:|:-:|:-:|---|---|---|
+|[CROMA](./rshf/croma/README.md)|[✓](./rshf/croma/README.md)|||||optical + SAR|NeurIPS'23|[cite](./rshf/croma/README.md#citation)|
+|[DinoV3 Sat](./rshf/dinov3_sat/README.md)|[✓](./rshf/dinov3_sat/README.md)||||||arXiv'25|[cite](./rshf/dinov3_sat/README.md#citation)|
+|[Presto](./rshf/presto/README.md)|[✓](./rshf/presto/README.md)|||||pixel time series|arXiv'23|[cite](./rshf/presto/README.md#citation)|
+|[Prithvi](./rshf/prithvi/README.md)|[✓](./rshf/prithvi/README.md)|||||multi-temporal|arXiv'23|[cite](./rshf/prithvi/README.md#citation)|
+|[RVSA](./rshf/rvsa/README.md)|[✓](./rshf/rvsa/README.md)||||||TGRS'22|[cite](./rshf/rvsa/README.md#citation)|
+|[SatMAE](./rshf/satmae/README.md)|[✓](./rshf/satmae/README.md)||||||NeurIPS'22|[cite](./rshf/satmae/README.md#citation)|
+|[SatMAE++](./rshf/satmaepp/README.md)|[✓](./rshf/satmaepp/README.md)||||||CVPR'24|[cite](./rshf/satmaepp/README.md#citation)|
+|[ScaleMAE](./rshf/scalemae/README.md)|[✓](./rshf/scalemae/README.md)||||||ICCV'23|[cite](./rshf/scalemae/README.md#citation)|
+|[Climplicit](./rshf/climplicit/README.md)|||[✓](./rshf/climplicit/README.md)|||month|ICLRW'25|[cite](./rshf/climplicit/README.md#citation)|
+|[GeoCLIP](./rshf/geoclip/README.md)||(✓)|[✓](./rshf/geoclip/README.md)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
+|[GT-Loc](./rshf/gtloc/README.md)||[✓](./rshf/gtloc/README.md)|[✓](./rshf/gtloc/README.md)|||time of day/year|ICCV'25|[cite](./rshf/gtloc/README.md#citation-and-license)|
+|[RANGE](./rshf/range/README.md)|||[✓](./rshf/range/README.md)||||CVPR'25|[cite](./rshf/range/README.md#citation)|
+|[SatClip](./rshf/satclip/README.md)|(✓)||[✓](./rshf/satclip/README.md)||||AAAI'25|[cite](./rshf/satclip/README.md#citation)|
+|[SINR](./rshf/sinr/README.md)|||[✓](./rshf/sinr/README.md)||||ICML'23|[cite](./rshf/sinr/README.md#citation)|
+|[GeoCLAP](./rshf/geoclap/README.md)|(✓)|||(✓)|[✓](./rshf/geoclap/README.md)||BMVC'23|[cite](./rshf/geoclap/README.md#citation)|
+|[ProM3E](./rshf/prom3e/README.md)||||||TaxaBind embeddings|CVPR'26|[cite](./rshf/prom3e/README.md#citation)|
+|[RemoteCLIP](./rshf/remoteclip/README.md)|[✓](./rshf/remoteclip/README.md)|||[✓](./rshf/remoteclip/README.md)|||TGRS'24|[cite](./rshf/remoteclip/README.md#citation)|
+|[Sat2Cap](./rshf/sat2cap/README.md)|[✓](./rshf/sat2cap/README.md)|||(✓)|||EarthVision'24|[cite](./rshf/sat2cap/README.md#citation)|
+|[SenCLIP](./rshf/senclip/README.md)|[✓](./rshf/senclip/README.md)|||[✓](./rshf/senclip/README.md)|||WACV'25|[cite](./rshf/senclip/README.md#citation)|
+|[StreetCLIP](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md)|||arXiv'23|[cite](./rshf/streetclip/README.md#citation)|
+|[TaxaBind](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|environment|WACV'25|[cite](./rshf/taxabind/README.md#citation)|
+
+#### General-purpose encoders
+Not specific to geospatial data; included because they are common baselines and building blocks for the models above.
+
+|Model|Overhead image|Ground image|Location|Text|Audio|Other|Venue|Citation|
+|---|:-:|:-:|:-:|:-:|:-:|---|---|---|
+|[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
+|[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md)||[✓](./rshf/clip/README.md)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
+|[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
+|[SigLIP 2](./rshf/siglip2/README.md)||[✓](./rshf/siglip2/README.md#ground-image)||[✓](./rshf/siglip2/README.md#text)||||arXiv'25|[cite](./rshf/siglip2/README.md#citation)|
+
+### Citing
+
+Please cite the paper of each model you use. Copy the BibTeX below (click a model to expand it), or download all of them at once from [CITATIONS.bib](./CITATIONS.bib).
+
+<details><summary>CROMA</summary>
+
+```bibtex
+@inproceedings{fuller2023croma,
+  title={CROMA: Remote Sensing Representations with Contrastive Radar-Optical Masked Autoencoders},
+  author={Fuller, Anthony and Millard, Koreen and Green, James R},
+  booktitle={Thirty-seventh Conference on Neural Information Processing Systems},
+  year={2023}
+}
+```
+</details>
+<details><summary>DinoV3 Sat</summary>
+
+```bibtex
+@misc{simeoni2025dinov3,
+  title={{DINOv3}},
+  author={Sim{\'e}oni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and Jose, Cijo and Khalidov, Vasil and Szafraniec, Marc and Yi, Seungeun and Ramamonjisoa, Micha{\"e}l and Massa, Francisco and Haziza, Daniel and Wehrstedt, Luca and Wang, Jianyuan and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Sentana, Leonel and Roberts, Claire and Vedaldi, Andrea and Tolan, Jamie and Brandt, John and Couprie, Camille and Mairal, Julien and J{\'e}gou, Herv{\'e} and Labatut, Patrick and Bojanowski, Piotr},
+  year={2025},
+  eprint={2508.10104},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2508.10104},
+}
+```
+</details>
+<details><summary>Presto</summary>
+
+```bibtex
+@misc{tseng2023lightweight,
+      title={Lightweight, Pre-trained Transformers for Remote Sensing Timeseries},
+      author={Gabriel Tseng and Ruben Cartuyvels and Ivan Zvonkov and Mirali Purohit and David Rolnick and Hannah Kerner},
+      year={2023},
+      eprint={2304.14065},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV}
+}
+```
+</details>
+<details><summary>Prithvi</summary>
+
+```bibtex
+@article{jakubik2023foundation,
+  title={Foundation models for generalist geospatial artificial intelligence},
+  author={Jakubik, Johannes and Roy, Sujit and Phillips, CE and Fraccaro, Paolo and Godwin, Denys and Zadrozny, Bianca and Szwarcman, Daniela and Gomes, Carlos and Nyirjesy, Gabby and Edwards, Blair and others},
+  journal={arXiv preprint arXiv:2310.18660},
+  year={2023}
+}
+```
+</details>
+<details><summary>RVSA</summary>
+
+```bibtex
+@article{rvsa,
+  author={Wang, Di and Zhang, Qiming and Xu, Yufei and Zhang, Jing and Du, Bo and Tao, Dacheng and Zhang, Liangpei},
+  journal={IEEE Transactions on Geoscience and Remote Sensing}, 
+  title={Advancing Plain Vision Transformer Toward Remote Sensing Foundation Model}, 
+  year={2023},
+  volume={61},
+  number={},
+  pages={1-15},
+  doi={10.1109/TGRS.2022.3222818}
+ }
+```
+</details>
+<details><summary>SatMAE</summary>
+
+```bibtex
+@inproceedings{
+    satmae2022,
+    title={Sat{MAE}: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery},
+    author={Yezhen Cong and Samar Khanna and Chenlin Meng and Patrick Liu and Erik Rozi and Yutong He and Marshall Burke and David B. Lobell and Stefano Ermon},
+    booktitle={Advances in Neural Information Processing Systems},
+    editor={Alice H. Oh and Alekh Agarwal and Danielle Belgrave and Kyunghyun Cho},
+    year={2022},
+    url={https://openreview.net/forum?id=WBhqzpF6KYH}
+}
+```
+</details>
+<details><summary>SatMAE++</summary>
+
+```bibtex
+@inproceedings{satmaepp2024rethinking,
+      title={Rethinking Transformers Pre-training for Multi-Spectral Satellite Imagery}, 
+      author={Mubashir Noman and Muzammal Naseer and Hisham Cholakkal and Rao Muhammad Anwar and Salman Khan and Fahad Shahbaz Khan},
+      year={2024},
+      booktitle={CVPR}
+}
+```
+</details>
+<details><summary>ScaleMAE</summary>
+
+```bibtex
+@inproceedings{reed2023scale,
+  title={Scale-mae: A scale-aware masked autoencoder for multiscale geospatial representation learning},
+  author={Reed, Colorado J and Gupta, Ritwik and Li, Shufan and Brockman, Sarah and Funk, Christopher and Clipp, Brian and Keutzer, Kurt and Candido, Salvatore and Uyttendaele, Matt and Darrell, Trevor},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  pages={4088--4099},
+  year={2023}
+}
+```
+</details>
+<details><summary>Climplicit</summary>
+
+```bibtex
+@article{dollinger2025climplicit,
+  title={Climplicit: Climatic Implicit Embeddings for Global Ecological Tasks},
+  author={Dollinger, Johannes and Robert, Damien and Plekhanova, Elena and Drees, Lukas and Wegner, Jan Dirk},
+  journal={International Conference on Learning Representations (ICLR) Workshops},
+  year={2025}
+}
+```
+</details>
+<details><summary>GeoCLIP</summary>
+
+```bibtex
+@inproceedings{geoclip,
+  title={GeoCLIP: Clip-Inspired Alignment between Locations and Images for Effective Worldwide Geo-localization},
+  author={Vivanco, Vicente and Nayak, Gaurav Kumar and Shah, Mubarak},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2023}
+}
+```
+</details>
+<details><summary>GT-Loc</summary>
+
+```bibtex
+@inproceedings{shatwell2025gtloc,
+  title={GT-Loc: Unifying When and Where in Images Through a Joint Embedding Space},
+  author={Shatwell, David G. and Dave, Ishan Rajendrakumar and Swetha, Sirnam and Shah, Mubarak},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year={2025}
+}
+```
+</details>
+<details><summary>RANGE</summary>
+
+```bibtex
+@inproceedings{dhakal2025range,
+  title={RANGE: Retrieval Augmented Neural Fields for Multi-Resolution Geo-Embeddings},
+  author={Dhakal, Aayush and Sastry, Srikumar and Khanal, Subash and Ahmad, Adeel and Xing, Eric and Jacobs, Nathan},
+  booktitle={Computer Vision and Pattern Recognition},
+  year={2025},
+  organization={IEEE/CVF}
+}
+```
+</details>
+<details><summary>SatClip</summary>
+
+```bibtex
+@article{klemmer2023satclip,
+  title={SatCLIP: Global, General-Purpose Location Embeddings with Satellite Imagery},
+  author={Klemmer, Konstantin and Rolf, Esther and Robinson, Caleb and Mackey, Lester and Ru{\ss}wurm, Marc},
+  journal={arXiv preprint arXiv:2311.17179},
+  year={2023}
+}
+```
+</details>
+<details><summary>SINR</summary>
+
+```bibtex
+@inproceedings{cole2023spatial,
+  title={Spatial implicit neural representations for global-scale species mapping},
+  author={Cole, Elijah and Van Horn, Grant and Lange, Christian and Shepard, Alexander and Leary, Patrick and Perona, Pietro and Loarie, Scott and Mac Aodha, Oisin},
+  booktitle={International conference on machine learning},
+  pages={6320--6342},
+  year={2023},
+  organization={PMLR}
+}
+```
+</details>
+<details><summary>GeoCLAP</summary>
+
+```bibtex
+@inproceedings{khanal2023soundscape,
+  title={Learning Tri-modal Embeddings for Zero-Shot Soundscape Mapping},
+  author={Khanal, Subash and Sastry, Srikumar and Dhakal, Aayush and Jacobs, Nathan},
+  booktitle={British Machine Vision Conference (BMVC)},
+  year={2023}
+}
+```
+</details>
+<details><summary>ProM3E</summary>
+
+```bibtex
+@inproceedings{sastry2026prom3e,
+    title={ProM3E: Probabilistic Multi-Modal Masked Embedding Model},
+    author={Sastry, Srikumar and Khanal, Subash and Dhakal, Aayush and Ahmad, Adeel and Jacobs, Nathan},
+    booktitle={Conference on Computer Vision and Pattern Recognition},
+    year={2026},
+    organization={IEEE/CVF}
+}
+```
+</details>
+<details><summary>RemoteCLIP</summary>
+
+```bibtex
+@article{remoteclip,
+  author       = {Fan Liu and
+                  Delong Chen and
+                  Zhangqingyun Guan and
+                  Xiaocong Zhou and
+                  Jiale Zhu and
+                  Qiaolin Ye and
+                  Liyong Fu and
+                  Jun Zhou},
+  title        = {RemoteCLIP: {A} Vision Language Foundation Model for Remote Sensing},
+  journal      = {CoRR},
+  volume       = {abs/2306.11029},
+  year         = {2023},
+  url          = {https://doi.org/10.48550/arXiv.2306.11029},
+  doi          = {10.48550/arXiv.2306.11029}
+}
+```
+</details>
+<details><summary>Sat2Cap</summary>
+
+```bibtex
+@inproceedings{dhakal2024sat2cap,
+  title={Sat2cap: Mapping fine-grained textual descriptions from satellite images},
+  author={Dhakal, Aayush and Ahmad, Adeel and Khanal, Subash and Sastry, Srikumar and Kerner, Hannah and Jacobs, Nathan},
+  booktitle={IEEE/ISPRS Workshop: Large Scale Computer Vision for Remote Sensing (EARTHVISION)},
+  pages={533--542},
+  year={2024}
+}
+```
+</details>
+<details><summary>SenCLIP</summary>
+
+```bibtex
+@misc{jain2024senclipenhancingzeroshotlanduse,
+      title={SenCLIP: Enhancing zero-shot land-use mapping for Sentinel-2 with ground-level prompting}, 
+      author={Pallavi Jain and Dino Ienco and Roberto Interdonato and Tristan Berchoux and Diego Marcos},
+      year={2024},
+      eprint={2412.08536},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2412.08536}, 
+}
+```
+</details>
+<details><summary>StreetCLIP</summary>
+
+```bibtex
+@misc{haas2023learning,
+      title={Learning Generalized Zero-Shot Learners for Open-Domain Image Geolocalization}, 
+      author={Lukas Haas and Silas Alberti and Michal Skreta},
+      year={2023},
+      eprint={2302.00275},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV}
+  }
+```
+</details>
+<details><summary>TaxaBind</summary>
+
+```bibtex
+@inproceedings{sastry2025taxabind,
+  title={TaxaBind: A Unified Embedding Space for Ecological Applications},
+  author={Sastry, Srikumar and Khanal, Subash and Dhakal, Aayush and Ahmad, Adeel and Jacobs, Nathan},
+  booktitle={Winter Conference on Applications of Computer Vision},
+  year={2025},
+  organization={IEEE/CVF}
+}
+```
+</details>
+<details><summary>BioCLIP</summary>
+
+```bibtex
+@inproceedings{stevens2024bioclip,
+  title = {{B}io{CLIP}: A Vision Foundation Model for the Tree of Life}, 
+  author = {Samuel Stevens and Jiaman Wu and Matthew J Thompson and Elizabeth G Campolongo and Chan Hee Song and David Edward Carlyn and Li Dong and Wasila M Dahdul and Charles Stewart and Tanya Berger-Wolf and Wei-Lun Chao and Yu Su},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2024}
+}
+```
+</details>
+<details><summary>CLIP</summary>
+
+```bibtex
+@inproceedings{radford2021learning,
+  title={Learning transferable visual models from natural language supervision},
+  author={Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and others},
+  booktitle={International conference on machine learning},
+  pages={8748--8763},
+  year={2021},
+  organization={PMLR}
+}
+```
+</details>
+<details><summary>RCME</summary>
+
+```bibtex
+@inproceedings{sastry2025global,
+    title={Global and Local Entailment Learning for Natural World Imagery},
+    author={Sastry, Srikumar and Dhakal, Aayush and Xing, Eric and Khanal, Subash and Jacobs, Nathan},
+    booktitle={International Conference on Computer Vision},
+    year={2025},
+    organization={IEEE/CVF}
+}
+```
+</details>
+<details><summary>SigLIP 2</summary>
+
+```bibtex
+@article{tschannen2025siglip2,
+  title={SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features},
+  author={Tschannen, Michael and Gritsenko, Alexey and Wang, Xiao and Naeem, Muhammad Ferjad and Alabdulmohsin, Ibrahim and Parthasarathy, Nikhil and Evans, Talfan and Beyer, Lucas and Xia, Ye and Mustafa, Basil and H{\'e}naff, Olivier and Harmsen, Jeremiah and Steiner, Andreas and Zhai, Xiaohua},
+  journal={arXiv preprint arXiv:2502.14786},
+  year={2025}
+}
+```
+</details>
+
 ### List of models available here: [Link](https://huggingface.co/collections/MVRL/remote-sensing-foundation-models-664e8fcd67d8ca8c03f42d00)

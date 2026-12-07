@@ -67,7 +67,7 @@ source tree. The table below points to those model-specific references.
      - ``rshf/satmaepp/README.md``
    * - ScaleMAE
      - ICCV'23
-     - ``rshf/scalemae/README.MD``
+     - ``rshf/scalemae/README.md``
    * - SenCLIP
      - WACV'25
      - ``rshf/senclip/README.md``
