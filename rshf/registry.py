@@ -32,6 +32,7 @@ _ARCHITECTURES = {
     "satmaepp": "satmaepp.SatMAEPP",
     "scalemae": "scalemae.ScaleMAE",
     "senclip": "senclip.SenCLIP",
+    "siglip2": "siglip2.SigLIP2",
     "sinr": "sinr.SINR",
     "streetclip": "streetclip.StreetCLIP",
     "taxabind": "taxabind.TaxaBind",

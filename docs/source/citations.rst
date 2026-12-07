@@ -74,6 +74,9 @@ source tree. The table below points to those model-specific references.
    * - SenCLIP
      - WACV'25
      - ``rshf/senclip/README.md``
+   * - SigLIP 2
+     - arXiv'25
+     - ``rshf/siglip2/README.md``
    * - SINR
      - ICML'23
      - ``rshf/sinr/README.md``

@@ -104,6 +104,9 @@ Per-model loading reference
    * - SenCLIP
      - ``from rshf.senclip import SenCLIP``
      - ``model = SenCLIP.from_pretrained("<hf-repo-id>")``
+   * - SigLIP 2
+     - ``from rshf.siglip2 import SigLIP2``
+     - ``model = SigLIP2.from_pretrained("google/siglip2-base-patch16-224")``
    * - SINR
      - ``from rshf.sinr import SINR``
      - ``model = SINR.from_pretrained("<hf-repo-id>")``

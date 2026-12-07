@@ -4,6 +4,10 @@ Meta's DINOv3 image encoders trained on 1.7B web images (LVD-1689M): ViT-S/16, S
 
 **You need to request access.** The weights are gated under the DINOv3 License. Open the checkpoint's page on Hugging Face (for example [facebook/dinov3-vitl16-pretrain-lvd1689m](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m)), fill in the form and accept the licence. Meta approves requests by hand, and each checkpoint may need its own request. Then log in with `hf auth login` or set `HF_TOKEN`. rshf loads the weights from Meta's repos and does not host copies.
 
+### Load
+
+#### Ground image
+
 ```python
 import torch
 from rshf.dinov3 import DINOv3, CHECKPOINTS

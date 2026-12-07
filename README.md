@@ -92,8 +92,9 @@ Not specific to geospatial data; included because they are common baselines and 
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|
 |[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md#ground-image)||[✓](./rshf/bioclip/README.md#text)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
 |[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md#ground-image)||[✓](./rshf/clip/README.md#text)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
-|[DINOv3](./rshf/dinov3/README.md)||[✓](./rshf/dinov3/README.md)|||||request access first|arXiv'25|[cite](./rshf/dinov3/README.md#citation)|
+|[DINOv3](./rshf/dinov3/README.md)||[✓](./rshf/dinov3/README.md#ground-image)|||||request access first|arXiv'25|[cite](./rshf/dinov3/README.md#citation)|
 |[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md#ground-image)||[✓](./rshf/rcme/README.md#text)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
+|[SigLIP 2](./rshf/siglip2/README.md)||[✓](./rshf/siglip2/README.md#ground-image)||[✓](./rshf/siglip2/README.md#text)||||arXiv'25|[cite](./rshf/siglip2/README.md#citation)|
 
 ### Citing
 
@@ -411,6 +412,17 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
     booktitle={International Conference on Computer Vision},
     year={2025},
     organization={IEEE/CVF}
+}
+```
+</details>
+<details><summary>SigLIP 2</summary>
+
+```bibtex
+@article{tschannen2025siglip2,
+  title={SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features},
+  author={Tschannen, Michael and Gritsenko, Alexey and Wang, Xiao and Naeem, Muhammad Ferjad and Alabdulmohsin, Ibrahim and Parthasarathy, Nikhil and Evans, Talfan and Beyer, Lucas and Xia, Ye and Mustafa, Basil and H{\'e}naff, Olivier and Harmsen, Jeremiah and Steiner, Andreas and Zhai, Xiaohua},
+  journal={arXiv preprint arXiv:2502.14786},
+  year={2025}
 }
 ```
 </details>
