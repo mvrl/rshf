@@ -23,6 +23,9 @@ source tree. The table below points to those model-specific references.
    * - CROMA
      - NeurIPS'23
      - ``rshf/croma/README.md``
+   * - DINOv3
+     - arXiv'25
+     - ``rshf/dinov3/README.md``
    * - DinoV3 Sat
      -
      - ``rshf/dinov3_sat/README.md``

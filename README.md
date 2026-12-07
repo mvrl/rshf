@@ -92,6 +92,7 @@ Not specific to geospatial data; included because they are common baselines and 
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|
 |[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md#ground-image)||[✓](./rshf/bioclip/README.md#text)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
 |[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md#ground-image)||[✓](./rshf/clip/README.md#text)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
+|[DINOv3](./rshf/dinov3/README.md)||[✓](./rshf/dinov3/README.md)|||||request access first|arXiv'25|[cite](./rshf/dinov3/README.md#citation)|
 |[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md#ground-image)||[✓](./rshf/rcme/README.md#text)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
 
 ### Citing
@@ -384,6 +385,20 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
   pages={8748--8763},
   year={2021},
   organization={PMLR}
+}
+```
+</details>
+<details><summary>DINOv3</summary>
+
+```bibtex
+@misc{simeoni2025dinov3,
+  title={{DINOv3}},
+  author={Sim{\'e}oni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and Jose, Cijo and Khalidov, Vasil and Szafraniec, Marc and Yi, Seungeun and Ramamonjisoa, Micha{\"e}l and Massa, Francisco and Haziza, Daniel and Wehrstedt, Luca and Wang, Jianyuan and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Sentana, Leonel and Roberts, Claire and Vedaldi, Andrea and Tolan, Jamie and Brandt, John and Couprie, Camille and Mairal, Julien and J{\'e}gou, Herv{\'e} and Labatut, Patrick and Bojanowski, Piotr},
+  year={2025},
+  eprint={2508.10104},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2508.10104},
 }
 ```
 </details>
