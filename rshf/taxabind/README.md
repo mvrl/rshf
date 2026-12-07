@@ -100,13 +100,10 @@ from rshf.taxabind import TaxaBind
 config = json.load(open(hf_hub_download("MVRL/taxabind-config", "config.json")))
 taxabind = TaxaBind(config)
 import numpy as np
-from transformers import ClapProcessor
 
 model = taxabind.get_audio_encoder()
-# TaxaBind.process_audio() is currently broken (config key and transformers 5), so call the processor directly.
-processor = ClapProcessor.from_pretrained(config["audio_processor"])
 audio = np.random.randn(48000 * 5).astype(np.float32)  # 5 s of mono audio at 48 kHz
-inputs = processor(audio=audio, sampling_rate=48000, return_tensors="pt", padding="repeatpad", truncation="fusion")
+inputs = taxabind.process_audio(audio, 48000)  # mono or (channels, samples); resampled to 48 kHz
 with torch.no_grad():
     emb = model(**inputs).audio_embeds
 print(emb.shape)  # torch.Size([1, 512])

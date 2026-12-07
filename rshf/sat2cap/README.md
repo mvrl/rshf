@@ -33,7 +33,6 @@ model = Sat2Cap.from_pretrained("MVRL/Sat2Cap")
 processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
 with torch.no_grad():
     out = model(**processor(images=image, return_tensors="pt"))
-print(out.pooler_output.shape)  # torch.Size([1, 768])
-# Note: rshf loads Sat2Cap as CLIPVisionModel, which drops the projection layer, so this is the
-# 768-d pooled feature, not the 512-d embedding in CLIP's space. A fix is tracked separately.
+print(out.image_embeds.shape)  # torch.Size([1, 512]), in CLIP's embedding space
+# out.pooler_output is the 768-d feature before the projection (what older rshf versions returned).
 ```
