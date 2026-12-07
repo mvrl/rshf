@@ -14,3 +14,22 @@ Citation:
   year={2023}
 }
 ```
+
+### Load
+
+Scale-MAE ViT-L encoder for overhead RGB imagery at any resolution. Each example runs as-is; replace the random inputs with your data.
+
+#### Overhead image
+
+```python
+import torch
+from rshf.scalemae import ScaleMAE
+
+model = ScaleMAE.from_pretrained("MVRL/scalemae-vitlarge-800")
+x = torch.randn(1, 3, 224, 224)
+input_res = torch.tensor([1.0])  # ground sample distance in metres per pixel
+with torch.no_grad():
+    # Call the inner ViT: ScaleMAE's own forward() currently ignores input_res and assumes 10 m.
+    emb = model.model(x, input_res=input_res)
+print(emb.shape)  # torch.Size([1, 197, 1024])
+```

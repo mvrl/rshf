@@ -16,3 +16,22 @@ Citation:
   url={https://arxiv.org/abs/2508.10104},
 }
 ```
+
+### Load
+
+DINOv3 ViT-L/16 pretrained on satellite imagery (SAT-493M), via `transformers`. Each example runs as-is; replace the random inputs with your data.
+
+#### Overhead image
+
+```python
+import torch
+from rshf.dinov3_sat import Dinov3_Sat
+
+# Meta's weights are gated: accept the DINOv3 License at
+# https://huggingface.co/facebook/dinov3-vitl16-pretrain-sat493m and log in with `hf auth login`.
+model = Dinov3_Sat.from_pretrained("MVRL/dinov3-vitl16-pretrain-sat493m")
+image = torch.rand(1, 3, 256, 256)  # RGB in [0, 1]
+with torch.no_grad():
+    out = model(model.transform(image, 224))
+print(out.pooler_output.shape)
+```

@@ -23,3 +23,34 @@ Citation:
   doi          = {10.48550/arXiv.2306.11029}
 }
 ```
+
+### Load
+
+RemoteCLIP overhead-image and text encoders. Each example runs as-is; replace the random inputs with your data.
+
+#### Overhead image
+
+```python
+import numpy as np
+from PIL import Image
+image = Image.fromarray(np.random.randint(0, 255, (256, 256, 3), dtype=np.uint8))  # your image here
+import torch
+from rshf.remoteclip import RemoteCLIP
+
+model = RemoteCLIP.from_pretrained("MVRL/remote-clip-vit-base-patch32")  # also -vit-large-patch14, -resnet-50
+with torch.no_grad():
+    emb = model.model.encode_image(model.preprocess(image).unsqueeze(0))
+print(emb.shape)  # torch.Size([1, 512])
+```
+
+#### Text
+
+```python
+import torch
+from rshf.remoteclip import RemoteCLIP
+
+model = RemoteCLIP.from_pretrained("MVRL/remote-clip-vit-base-patch32")
+with torch.no_grad():
+    emb = model.model.encode_text(model.tokenizer(["a satellite image of an airport"]))
+print(emb.shape)  # torch.Size([1, 512])
+```

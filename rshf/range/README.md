@@ -72,3 +72,20 @@ embeddings = model(locs, db_path="/path/to/range_db_large.npz")
   organization={IEEE/CVF}
 }
 ```
+
+### Load
+
+RANGE location encoder (retrieval-augmented, builds on SatCLIP). Each example runs as-is; replace the random inputs with your data.
+
+#### Location
+
+```python
+import torch
+from rshf.range import RANGE, RANGEConfig
+
+model = RANGE(RANGEConfig(model_type="RANGE+", beta=0.5, db_size="med"))  # downloads a ~440 MB database
+locs = torch.tensor([[-90.2, 38.6]]).double()  # (lon, lat) in degrees
+with torch.no_grad():
+    emb = model(locs)
+print(emb.shape)  # torch.Size([1, 1280])
+```

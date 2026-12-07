@@ -13,3 +13,34 @@ Citation:
   year = {2024}
 }
 ```
+
+### Load
+
+BioCLIP image and text encoders (general-purpose, species imagery). Each example runs as-is; replace the random inputs with your data.
+
+#### Ground image
+
+```python
+import numpy as np
+from PIL import Image
+image = Image.fromarray(np.random.randint(0, 255, (256, 256, 3), dtype=np.uint8))  # your image here
+import torch
+from rshf.bioclip import BioCLIP
+
+model = BioCLIP()  # loads hf-hub:imageomics/bioclip
+with torch.no_grad():
+    emb = model.model.encode_image(model.preprocess(image).unsqueeze(0))
+print(emb.shape)  # torch.Size([1, 512])
+```
+
+#### Text
+
+```python
+import torch
+from rshf.bioclip import BioCLIP
+
+model = BioCLIP()
+with torch.no_grad():
+    emb = model.model.encode_text(model.tokenizer(["a photo of Danaus plexippus"]))
+print(emb.shape)  # torch.Size([1, 512])
+```
