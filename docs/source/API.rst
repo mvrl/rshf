@@ -33,6 +33,7 @@ The following modules expose the primary model classes:
 - ``rshf.satmaepp``
 - ``rshf.scalemae``
 - ``rshf.senclip``
+- ``rshf.siglip2``
 - ``rshf.sinr``
 - ``rshf.streetclip``
 - ``rshf.taxabind``

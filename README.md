@@ -70,6 +70,7 @@ GT-Loc embeds images, times, and coordinates. Load the authors’ release with
 |SatMAE++|CVPR'24|[link](./rshf/satmaepp/README.md)
 |ScaleMAE|ICCV'23|[link](./rshf/scalemae/README.MD)
 |SenCLIP|WACV'25|[link](./rshf/senclip/README.md)
+|SigLIP 2|arXiv'25|[link](./rshf/siglip2/README.md)
 |SINR|ICML'23|[link](./rshf/sinr/README.md)
 |StreetCLIP||[link](./rshf/streetclip/README.md)
 |TaxaBind|WACV'25|[link](./rshf/taxabind/README.md)
