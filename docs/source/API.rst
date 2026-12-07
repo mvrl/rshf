@@ -29,6 +29,7 @@ The following modules expose the primary model classes:
 - ``rshf.remoteclip``
 - ``rshf.rvsa``
 - ``rshf.sat2cap``
+- ``rshf.sat2sound``
 - ``rshf.satclip``
 - ``rshf.satmae``
 - ``rshf.satmaepp``

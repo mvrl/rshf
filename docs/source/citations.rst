@@ -59,6 +59,9 @@ source tree. The table below points to those model-specific references.
    * - Sat2Cap
      - EarthVision'24
      - ``rshf/sat2cap/README.md``
+   * - Sat2Sound
+     - EarthVision'26
+     - ``rshf/sat2sound/README.md``
    * - SatClip
      - AAAI'25
      - ``rshf/satclip/README.md``
