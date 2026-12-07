@@ -6,6 +6,8 @@ import numpy as np
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 # Constants
 A1 = 1.340264
 A2 = -0.081106
@@ -90,17 +92,16 @@ def equal_earth_projection(L):
     return (torch.stack((x, y), dim=1) * SF) / 180
 
 class LocationEncoderCapsule(nn.Module):
-    def __init__(self, sigma, input_size=2, encoded_size=256, dim=512):
+    def __init__(self, sigma, input_size=2, encoded_size=256, dim=512, dropout=None):
         super(LocationEncoderCapsule, self).__init__()
         rff_encoding = GaussianEncoding(sigma=sigma, input_size=input_size, encoded_size=encoded_size)
         self.km = sigma
-        self.capsule = nn.Sequential(rff_encoding,
-                                     nn.Linear(dim, 2*dim),
-                                     nn.ReLU(),
-                                     nn.Linear(2*dim, 2*dim),
-                                     nn.ReLU(),
-                                     nn.Linear(2*dim, 2*dim),
-                                     nn.ReLU())
+        layers = [rff_encoding]
+        for in_features in (dim, 2 * dim, 2 * dim):
+            layers.extend([nn.Linear(in_features, 2 * dim), nn.ReLU()])
+            if dropout is not None:
+                layers.append(nn.Dropout(dropout))
+        self.capsule = nn.Sequential(*layers)
         self.head = nn.Sequential(nn.Linear(2*dim, dim))
 
     def forward(self, x):
@@ -123,7 +124,7 @@ class GeoCLIPConfig(PretrainedConfig):
 
 
 class LocationEncoder(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         """
         Example Usage:
         >>> from rshf.geoclip import GeoCLIP
@@ -137,9 +138,7 @@ class LocationEncoder(nn.Module, PyTorchModelHubMixin):
         >>> model = GeoCLIP(config)
         """
         super(LocationEncoder, self).__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig().from_dict(config)
+        self.config = as_config(config)
         self.n = len(self.config.sigma)
 
         for i, s in enumerate(self.config.sigma):
@@ -147,7 +146,8 @@ class LocationEncoder(nn.Module, PyTorchModelHubMixin):
 
     def forward(self, location):
         location = equal_earth_projection(location)
-        location_features = torch.zeros(location.shape[0], self.config.dim).to(location.device)
+        location = location.to(dtype=next(self.parameters(), location).dtype)
+        location_features = location.new_zeros((location.shape[0], self.config.dim))
 
         for i in range(self.n):
             location_features += self._modules['LocEnc' + str(i)](location)

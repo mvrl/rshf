@@ -6,7 +6,10 @@ import torch.nn as nn
 from timm.models.vision_transformer import Block, PatchEmbed
 import numpy as np
 from huggingface_hub import PyTorchModelHubMixin
+from typing import Optional
 from transformers import PretrainedConfig
+
+from .._config import ConfigInput
 
 
 class ScaleMAEConfig(PretrainedConfig):
@@ -313,7 +316,7 @@ def get_ScaleMAE_model(global_pool=True, cls_token=True):
 
 
 class ScaleMAE_baseline(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig = None, feat_dim=1024, fc_dim=1024, global_pool=False, cls_token_flag=True):
+    def __init__(self, config: Optional[ConfigInput] = None, feat_dim=1024, fc_dim=1024, global_pool=False, cls_token_flag=True):
         super().__init__()
         if config is not None:
             if type(config) is dict:

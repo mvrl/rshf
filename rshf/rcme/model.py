@@ -1,7 +1,10 @@
 import open_clip
 import torch.nn as nn
 from huggingface_hub import PyTorchModelHubMixin
+from typing import Optional
 from transformers import PretrainedConfig
+
+from .._config import ConfigInput
 
 
 class RCMEConfig(PretrainedConfig):
@@ -22,7 +25,7 @@ class RCMEConfig(PretrainedConfig):
 
 
 class RCME(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig = None, model_name='hf-hub:MVRL/rcme-tol-vit-base-patch16'):
+    def __init__(self, config: Optional[ConfigInput] = None, model_name='hf-hub:MVRL/rcme-tol-vit-base-patch16'):
         super().__init__()
         if config is not None:
             if type(config) is dict:

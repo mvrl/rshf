@@ -1,8 +1,10 @@
 import torch.nn as nn
 import torch
 from huggingface_hub import PyTorchModelHubMixin
-from transformers import AutoModel, PretrainedConfig
 from torchvision import transforms
+from transformers import AutoModel, PretrainedConfig
+
+from .._config import ConfigInput, as_config
 
 
 class Dinov3SatConfig(PretrainedConfig):
@@ -31,11 +33,9 @@ class Dinov3SatConfig(PretrainedConfig):
         return self
 
 class Dinov3_Sat(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super().__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig().from_dict(config)
+        self.config = as_config(config)
         self.model = AutoModel.from_pretrained(self.config.model_name)
     
     def transform(self, x, size=224):

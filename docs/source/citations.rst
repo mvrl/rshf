@@ -32,6 +32,9 @@ source tree. The table below points to those model-specific references.
    * - GeoCLIP
      - NeurIPS'23
      - ``rshf/geoclip/README.md``
+   * - GT-Loc
+     - ICCV'25
+     - `Reference and license <https://github.com/dshatwell23/gtloc>`_
    * - Presto
      -
      - ``rshf/presto/README.md``
@@ -81,9 +84,9 @@ source tree. The table below points to those model-specific references.
 Model collection
 ----------------
 
-All published model repositories are organized under:
+The curated collection of Hub repositories is
 
 ``MVRL/remote-sensing-foundation-models-664e8fcd67d8ca8c03f42d00``
 
-See :func:`rshf.list_models` in :doc:`functions` to query this collection by
-keyword.
+See :func:`rshf.list_pretrained` in :doc:`functions` to search the collection
+and supported upstream releases by keyword.

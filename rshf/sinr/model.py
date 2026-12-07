@@ -4,6 +4,8 @@ import math
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 class SINRConfig(PretrainedConfig):
     """
     Configuration class to store the configuration of a `SINR` model.
@@ -58,11 +60,9 @@ class ResidualFCNet(nn.Module, PyTorchModelHubMixin):
     >>> config = SINRConfig(num_inputs=2, num_filts=256, depth=4, num_classes=0)
     >>> model = SINR(config)
     """
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super(ResidualFCNet, self).__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig().from_dict(config)
+        self.config = as_config(config)
         self.inc_bias = False
         if self.config.num_classes > 0: 
             self.class_emb = nn.Linear(self.config.num_filts, self.config.num_classes, bias=self.inc_bias)

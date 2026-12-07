@@ -1,7 +1,10 @@
 import open_clip
 import torch.nn as nn
 from huggingface_hub import PyTorchModelHubMixin
+from typing import Optional
 from transformers import PretrainedConfig
+
+from .._config import ConfigInput
 
 
 class RemoteCLIPConfig(PretrainedConfig):
@@ -22,7 +25,7 @@ class RemoteCLIPConfig(PretrainedConfig):
 
 
 class RemoteCLIP(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig = None, model_name='ViT-B-32'):
+    def __init__(self, config: Optional[ConfigInput] = None, model_name='ViT-B-32'):
         super().__init__()
         if config is not None:
             if type(config) is dict:

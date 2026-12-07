@@ -5,15 +5,7 @@ Core package
 
 .. automodule:: rshf
    :members:
-   :undoc-members:
-   :show-inheritance:
-
-Utility helpers
-
-.. automodule:: rshf.utils
-   :members:
-   :undoc-members:
-   :show-inheritance:
+   :imported-members:
 
 Model entry-point modules
 -------------------------
@@ -27,9 +19,11 @@ The following modules expose the primary model classes:
 - ``rshf.dinov3_sat``
 - ``rshf.geoclap``
 - ``rshf.geoclip``
+- ``rshf.gtloc``
 - ``rshf.presto``
 - ``rshf.prithvi``
 - ``rshf.prom3e``
+- ``rshf.range``
 - ``rshf.rcme``
 - ``rshf.remoteclip``
 - ``rshf.rvsa``

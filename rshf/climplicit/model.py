@@ -1,9 +1,10 @@
 import torch
+from huggingface_hub import PyTorchModelHubMixin
+from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
 from .direct import Direct
 from .siren import SirenNet
-from transformers import PretrainedConfig
-from huggingface_hub import PyTorchModelHubMixin
 
 
 class ClimplicitConfig(PretrainedConfig):
@@ -103,11 +104,9 @@ class Climplicit(torch.nn.Module, PyTorchModelHubMixin):
     print("Output shape of CHELSA reconstruction with month:", model(torch.tensor([loc] * batchsize), month).shape)
     # >>> Output shape of CHELSA reconstruction with month: torch.Size([10, 11])
     """
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super().__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig().from_dict(config)
+        self.config = as_config(config)
 
         self.location_encoder = SirenNet(
             dim_in=4,

@@ -1,9 +1,11 @@
 import open_clip
-from transformers import CLIPVisionModelWithProjection, ClapAudioModelWithProjection, ClapProcessor, PretrainedConfig
-from ..sinr import SINR
-from ..geoclip import GeoCLIP
-from torchvision import transforms
 import torchaudio
+from torchvision import transforms
+from transformers import CLIPVisionModelWithProjection, ClapAudioModelWithProjection, ClapProcessor, PretrainedConfig
+
+from .._config import ConfigInput, as_config
+from ..geoclip import GeoCLIP
+from ..sinr import SINR
 
 
 class TaxaBindConfig(PretrainedConfig):
@@ -71,11 +73,9 @@ class TaxaBindConfig(PretrainedConfig):
         return self
 
 class TaxaBind:
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super(TaxaBind, self).__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig().from_dict(config)
+        self.config = as_config(config)
     
     def get_image_text_encoder(self):
         return open_clip.create_model_and_transforms(self.config.clip)[0]

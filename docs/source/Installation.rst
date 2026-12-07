@@ -13,11 +13,6 @@ Basic import check
 
 .. code-block:: python
 
-   from rshf import list_models
-   from rshf.satmae import SatMAE
+   from rshf import list_architectures
 
-   # Prints matching repositories from the curated collection.
-   list_models("satmae")
-
-   # Load a pretrained checkpoint.
-   model = SatMAE.from_pretrained("MVRL/satmae-vitlarge-fmow-pretrain-800")
+   assert "satmae" in list_architectures()

@@ -12,6 +12,8 @@ from collections import OrderedDict
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 class DynamicWorld2020_2021:
     class_amount=9
 BANDS_GROUPS_IDX = OrderedDict([('S1', [0, 1]),
@@ -197,31 +199,22 @@ def get_month_encoding_table(d_hid):
     cos_table = np.cos(np.stack([angles for _ in range(d_hid // 2)], axis=-1))
     month_table = np.concatenate([sin_table[:-1], cos_table[:-1]], axis=-1)
 
-    if torch.cuda.is_available():
-        return torch.FloatTensor(month_table).cuda()
-    else:
-        return torch.FloatTensor(month_table)
+    return torch.from_numpy(month_table).float()
 
 
-def month_to_tensor(month: Union[torch.Tensor, int], batch_size: int, seq_len: int):
-    if isinstance(month, int):
-        assert cast(int, month) < 12
-    else:
-        assert max(cast(torch.Tensor, month.flatten())) < 12
-
-    if isinstance(month, int):
-        # >>> torch.fmod(torch.tensor([9., 10, 11, 12, 13, 14]), 12)
-        # tensor([ 9., 10., 11.,  0.,  1.,  2.])
-        month = (
-            torch.fmod(torch.arange(month, month + seq_len, dtype=torch.long), 12)
-            .expand(batch_size, seq_len)
-            .to(device)
-        )
-    elif len(month.shape) == 1:
-        month = torch.stack(
-            [torch.fmod(torch.arange(m, m + seq_len, dtype=torch.long), 12) for m in month]
-        ).to(device)
-    return month
+def month_to_tensor(month: Union[torch.Tensor, int], batch_size: int, seq_len: int, device=None):
+    """Expand starting months or use an explicit (batch, time) month matrix."""
+    months = torch.as_tensor(month, dtype=torch.long, device=device)
+    if ((months < 0) | (months >= 12)).any():
+        raise ValueError("Months must be in the range 0 through 11")
+    if months.ndim == 0:
+        months = months.expand(batch_size)
+    if months.shape == (batch_size,):
+        offsets = torch.arange(seq_len, device=months.device)
+        return (months[:, None] + offsets) % 12
+    if months.shape != (batch_size, seq_len):
+        raise ValueError("Expected a starting month per sample or a (batch, time) month matrix")
+    return months
 
 
 class Encoder(nn.Module):
@@ -347,7 +340,7 @@ class Encoder(nn.Module):
         if mask is None:
             mask = torch.zeros_like(x, device=x.device).float()
 
-        months = month_to_tensor(month, x.shape[0], x.shape[1])
+        months = month_to_tensor(month, x.shape[0], x.shape[1], x.device)
         month_embedding = self.month_embed(months)
         positional_embedding = repeat(
             self.pos_embed[:, : x.shape[1], :], "b t d -> (repeat b) t d", repeat=x.shape[0]
@@ -360,7 +353,7 @@ class Encoder(nn.Module):
         for channel_group, channel_idxs in self.band_groups.items():
             tokens = self.eo_patch_embed[channel_group](x[:, :, channel_idxs])
             channel_embedding = self.channel_embed(
-                torch.tensor(self.band_group_to_idx[channel_group]).long().to(device)
+                torch.tensor(self.band_group_to_idx[channel_group], device=x.device)
             )
             channel_embedding = repeat(channel_embedding, "d -> b t d", b=x.shape[0], t=x.shape[1])
             if channel_group == "SRTM":
@@ -390,7 +383,7 @@ class Encoder(nn.Module):
         # then, dynamic world
         tokens = self.dw_embed(dynamic_world)
         channel_embedding = self.channel_embed(
-            torch.tensor(self.band_group_to_idx["dynamic_world"]).long().to(device)
+            torch.tensor(self.band_group_to_idx["dynamic_world"], device=x.device)
         )
         channel_embedding = repeat(channel_embedding, "d -> b t d", b=x.shape[0], t=x.shape[1])
         positional_embedding = torch.cat(
@@ -410,9 +403,9 @@ class Encoder(nn.Module):
         # append latlon tokens
         latlon_tokens = self.latlon_embed(self.cartesian(latlons)).unsqueeze(1)
         x = torch.cat((latlon_tokens, x), dim=1)
-        upd_mask = torch.cat((torch.zeros(x.shape[0])[:, None].to(device), upd_mask), dim=1)
+        upd_mask = torch.cat((upd_mask.new_zeros((x.shape[0], 1)), upd_mask), dim=1)
         orig_indices = torch.cat(
-            (torch.zeros(x.shape[0])[:, None].to(device).int(), orig_indices + 1),
+            (orig_indices.new_zeros((x.shape[0], 1)), orig_indices + 1),
             dim=1,
         )
 
@@ -516,7 +509,7 @@ class Decoder(nn.Module):
         mask = torch.cat(
             (
                 x_mask,
-                torch.ones((x.shape[0], orig_indices.shape[1] - x.shape[1]), device=device),
+                x_mask.new_ones((x.shape[0], orig_indices.shape[1] - x.shape[1])),
             ),
             dim=-1,
         )
@@ -534,13 +527,13 @@ class Decoder(nn.Module):
         # channel group doesn't have timesteps
         num_timesteps = int((x.shape[1] - 2) / (num_channel_groups - 1))
         srtm_index = self.band_group_to_idx["SRTM"] * num_timesteps
-        months = month_to_tensor(month, x.shape[0], num_timesteps)
+        months = month_to_tensor(month, x.shape[0], num_timesteps, x.device)
 
         # when we expand the encodings, each channel_group gets num_timesteps
         # encodings. However, there is only one SRTM token so we remove the
         # excess SRTM encodings
-        remove_mask = torch.full(size=(num_timesteps * num_channel_groups,), fill_value=False)
-        remove_mask[torch.arange(num_timesteps - 1) + srtm_index] = True
+        remove_mask = torch.zeros(num_timesteps * num_channel_groups, dtype=torch.bool, device=x.device)
+        remove_mask[srtm_index:srtm_index + num_timesteps - 1] = True
 
         month_embedding = repeat(
             self.month_embed(months), "b t d -> b (repeat t) d", repeat=num_channel_groups
@@ -586,7 +579,7 @@ class Decoder(nn.Module):
         srtm_token = x[:, srtm_index : srtm_index + 1, :]
 
         mask = torch.full((x.shape[1],), True, device=x.device)
-        mask[torch.tensor(srtm_index)] = False
+        mask[srtm_index] = False
         x = x[:, mask]
 
         x = x.view(x.shape[0], num_channel_groups, num_timesteps, x.shape[-1])
@@ -675,11 +668,9 @@ class PrestoConfig(PretrainedConfig):
 
 
 class Presto(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super().__init__()
-        self.config = config
-        if type(self.config) is dict:
-            self.config = PretrainedConfig.from_dict(self.config)
+        self.config = as_config(config)
         
         self.encoder = Encoder(
             embedding_size=self.config.encoder_embedding_size,
@@ -707,7 +698,7 @@ class Presto(nn.Module, PyTorchModelHubMixin):
         latlons: torch.Tensor,
         mask: Optional[torch.Tensor] = None,
         month: Union[torch.Tensor, int] = 0,
-    ) -> torch.Tensor:
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
         x, orig_indices, x_mask = self.encoder(
             x=x,
             dynamic_world=dynamic_world,
@@ -732,40 +723,23 @@ class Presto(nn.Module, PyTorchModelHubMixin):
         decoder_num_heads=8,
         max_sequence_length=24,
     ):
-        encoder = Encoder(
-            embedding_size=encoder_embedding_size,
+        config = PrestoConfig(
+            encoder_embedding_size=encoder_embedding_size,
             channel_embed_ratio=channel_embed_ratio,
             month_embed_ratio=month_embed_ratio,
-            depth=encoder_depth,
+            encoder_depth=encoder_depth,
             mlp_ratio=mlp_ratio,
-            num_heads=encoder_num_heads,
-            max_sequence_length=max_sequence_length,
-        )
-        decoder = Decoder(
-            channel_embeddings=encoder.channel_embed,
-            encoder_embed_dim=encoder_embedding_size,
-            decoder_embed_dim=decoder_embedding_size,
+            encoder_num_heads=encoder_num_heads,
+            decoder_embedding_size=decoder_embedding_size,
             decoder_depth=decoder_depth,
             decoder_num_heads=decoder_num_heads,
-            mlp_ratio=mlp_ratio,
             max_sequence_length=max_sequence_length,
         )
-        return cls(encoder, decoder)
+        return cls.from_config(config)
 
     @classmethod
-    def from_config(cls, config: PretrainedConfig):
+    def from_config(cls, config: ConfigInput):
         """Construct a Presto model from a PrestoConfig instance."""
-        if type(config) is dict:
+        if isinstance(config, dict):
             config = PrestoConfig().from_dict(config)
-        return cls.construct(
-            encoder_embedding_size=config.encoder_embedding_size,
-            channel_embed_ratio=config.channel_embed_ratio,
-            month_embed_ratio=config.month_embed_ratio,
-            encoder_depth=config.encoder_depth,
-            mlp_ratio=config.mlp_ratio,
-            encoder_num_heads=config.encoder_num_heads,
-            decoder_embedding_size=config.decoder_embedding_size,
-            decoder_depth=config.decoder_depth,
-            decoder_num_heads=config.decoder_num_heads,
-            max_sequence_length=config.max_sequence_length,
-        )
+        return cls(config.to_dict())
