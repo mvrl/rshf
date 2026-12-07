@@ -6,16 +6,21 @@ This page documents how to load each model exported by ``rshf``.
 Discover repository IDs
 -----------------------
 
-When a model uses ``from_pretrained``, pass a Hugging Face repository ID.
-You can find matching IDs in the curated collection with:
+Use the local architecture catalog to choose the implementation. Search the
+curated Hub collection and supported upstream releases to find checkpoint IDs.
 
 .. code-block:: python
 
-   from rshf import list_models
-   list_models("satmae")
+   from rshf import from_pretrained, list_architectures, list_pretrained
 
-The underlying collection is:
+   architectures = list_architectures()
+   checkpoints = list_pretrained("satmae")
+   model = from_pretrained("satmae", "MVRL/satmae-vitlarge-fmow-pretrain-800")
+
+The Hub collection is
 ``MVRL/remote-sensing-foundation-models-664e8fcd67d8ca8c03f42d00``.
+The ``dshatwell23/gtloc`` identifier loads the authors' release from Google Drive
+and the frozen CLIP-L/14 backbone from Hugging Face.
 
 Per-model loading reference
 ---------------------------
@@ -48,6 +53,9 @@ Per-model loading reference
    * - GeoCLIP
      - ``from rshf.geoclip import GeoCLIP``
      - ``model = GeoCLIP.from_pretrained("<hf-repo-id>")``
+   * - GT-Loc
+     - ``from rshf.gtloc import GTLoc``
+     - ``model = GTLoc.from_pretrained()``
    * - Presto
      - ``from rshf.presto import Presto``
      - ``model = Presto.from_pretrained("<hf-repo-id>")``
@@ -57,12 +65,15 @@ Per-model loading reference
    * - ProM3E
      - ``from rshf.prom3e import ProM3E``
      - ``model = ProM3E.from_pretrained("<hf-repo-id>")``
+   * - RANGE
+     - ``from rshf.range import RANGE, RANGEConfig``
+     - ``model = RANGE(RANGEConfig())``
    * - RCME
      - ``from rshf.rcme import RCME``
      - ``model = RCME()``
    * - RemoteCLIP
      - ``from rshf.remoteclip import RemoteCLIP``
-     - ``model = RemoteCLIP("ViT-B-32")``
+     - ``model = RemoteCLIP(model_name="ViT-B-32")``
    * - RVSA
      - ``from rshf.rvsa import RVSA``
      - ``model = RVSA.from_pretrained("<hf-repo-id>")``
@@ -113,3 +124,27 @@ and ``CLIPVisionModel``:
    processor = CLIPProcessor.from_pretrained("<hf-repo-id>")
    text_encoder = CLIPTextModel.from_pretrained("<hf-repo-id>")
    vision_encoder = CLIPVisionModel.from_pretrained("<hf-repo-id>")
+
+GT-Loc embeddings
+-----------------
+
+GT-Loc returns raw 512-dimensional embeddings for each modality. Location
+inputs are latitude and longitude in degrees. Times are local month, day, hour,
+minute and second. You can call the three encoders together or independently.
+
+.. code-block:: python
+
+   from PIL import Image
+   import torch
+   from rshf import from_pretrained
+
+   model = from_pretrained("gtloc", "dshatwell23/gtloc")
+   with Image.open("landscape.jpg") as image:
+       pixels = model.preprocess_image(image)
+   with torch.inference_mode():
+       embedding = model.image_encoder(pixels)  # (1, 512)
+
+Pass a local ``gtloc.pt`` file and ``backbone="/path/to/clip-vit-large-patch14"``
+to load both parts from disk. ``model.save_pretrained(directory)`` exports a
+self-contained checkpoint for offline use. The upstream GT-Loc release uses
+the `CC BY-NC 4.0 license <https://github.com/dshatwell23/gtloc/blob/main/LICENSE>`_.

@@ -4,25 +4,46 @@
 [![PyPI Docs](https://img.shields.io/readthedocs/rshf)](https://rshf.readthedocs.io/en/latest/)
 
 
-### Remote sensing pretrained models easy loading using huggingface -- PyTorch (for fast benchmarking)
+rshf loads remote sensing models into PyTorch. Use an architecture
+name to select the implementation and a checkpoint ID to select its weights.
 
-### Installation:
+### Installation
+
 ```bash
 pip install rshf
 ```
 
-### Example:
+### Discover and load models
+
 ```python
-from rshf.satmae import SatMAE
-model = SatMAE.from_pretrained("MVRL/satmae-vitlarge-fmow-pretrain-800")
-input = model.transform(torch.randint(0, 256, (224, 224, 3)).float().numpy(), 224).unsqueeze(0)
-print(model.forward_encoder(input, mask_ratio=0.0)[0].shape)
+import rshf
+
+rshf.list_architectures()          # Local catalog, works offline
+rshf.list_pretrained("satmae")     # Matching checkpoint IDs
 ```
 
-### TODO:
-- [ ] Add transforms for each model
-- [ ] Add Documentation (https://rshf-docs.readthedocs.io/en/latest/)
-- [x] Add initial set of models
+For example, extract patch embeddings from a single RGB image with SatMAE.
+The returned sequence includes the class token.
+
+```python
+import numpy as np
+import torch
+import rshf
+
+model = rshf.from_pretrained("satmae", "MVRL/satmae-vitlarge-fmow-pretrain-800").eval()
+image = np.zeros((224, 224, 3), dtype=np.uint8)  # Replace with an RGB image
+batch = model.transform(image, 224).unsqueeze(0)
+with torch.inference_mode():
+    tokens, _, _ = model.forward_encoder(batch, mask_ratio=0.0)
+print(tokens.shape)  # torch.Size([1, 197, 1024])
+```
+
+You can also import each model class directly, load a local checkpoint directory,
+or construct a model from configuration. Some models, including RANGE and
+TaxaBind, use configuration-based construction. [Model loading guide](https://rshf.readthedocs.io/en/latest/model_loading.html)
+
+GT-Loc embeds images, times, and coordinates. Load the authors’ release with
+`rshf.from_pretrained("gtloc", "dshatwell23/gtloc")`. [GT-Loc examples and license](./rshf/gtloc/README.md)
 
 ### Citations
 
@@ -35,6 +56,7 @@ print(model.forward_encoder(input, mask_ratio=0.0)[0].shape)
 |DinoV3 Sat||[link](./rshf/dinov3_sat/README.md)
 |GeoCLAP|BMVC'23|[link](./rshf/geoclap/README.md)
 |GeoCLIP|NeurIPS'23|[link](./rshf/geoclip/README.md)
+|GT-Loc|ICCV'25|[link](./rshf/gtloc/README.md)
 |Presto||[link](./rshf/presto/README.md)
 |Prithvi||[link](./rshf/prithvi/README.md)
 |ProM3E|CVPR'26|[link](./rshf/prom3e/README.md)
@@ -46,7 +68,7 @@ print(model.forward_encoder(input, mask_ratio=0.0)[0].shape)
 |SatClip|AAAI'25|[link](./rshf/satclip/README.md)
 |SatMAE|NeurIPS'22|[link](./rshf/satmae/README.md)
 |SatMAE++|CVPR'24|[link](./rshf/satmaepp/README.md)
-|ScaleMAE|ICCV'23|[link](./rshf/scalemae/README.md)
+|ScaleMAE|ICCV'23|[link](./rshf/scalemae/README.MD)
 |SenCLIP|WACV'25|[link](./rshf/senclip/README.md)
 |SINR|ICML'23|[link](./rshf/sinr/README.md)
 |StreetCLIP||[link](./rshf/streetclip/README.md)

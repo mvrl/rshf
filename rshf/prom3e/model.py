@@ -8,6 +8,8 @@ import warnings
 from typing import Optional, List, Tuple, Union
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 try:
     from huggingface_hub import PyTorchModelHubMixin
 except ImportError:
@@ -115,12 +117,10 @@ class ProM3E(nn.Module, PyTorchModelHubMixin):
     """
     def __init__(
         self,
-        config: PretrainedConfig,
+        config: ConfigInput,
     ):
         super().__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig().from_dict(config)
+        self.config = as_config(config)
         
         self.input_dim = self.config.input_dim
         self.embed_dim = self.config.embed_dim

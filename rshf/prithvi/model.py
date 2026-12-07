@@ -8,6 +8,8 @@ from timm.models.vision_transformer import Block
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 
 class PrithviConfig(PretrainedConfig):
     """
@@ -178,11 +180,9 @@ class PatchEmbed(nn.Module):
 
 
 class MaskedAutoencoderViT(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super().__init__()
-        self.config = config
-        if type(self.config) is dict:
-            self.config = PretrainedConfig.from_dict(self.config)
+        self.config = as_config(config)
 
         # --------------------------------------------------------------------------
         # MAE encoder specifics

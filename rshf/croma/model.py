@@ -8,6 +8,8 @@ import warnings
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 
 class CROMAConfig(PretrainedConfig):
     """
@@ -30,15 +32,13 @@ class CROMAConfig(PretrainedConfig):
         return self
 
 class CROMA(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         """
         NOTE: image_resolution is not the spatial, spectral, or temporal resolution. It is the height and width of the image, in pixels.
         E.g., CROMA was pretrained on 120x120px images, hence image_resolution is 120 by default
         """
         super().__init__()
-        self.config = config
-        if type(config) == dict:
-            self.config = PretrainedConfig.from_dict(config)
+        self.config = as_config(config)
 
         # check types
         assert type(self.config.size) == str, f'size must be a string, not {type(self.config.size)}'

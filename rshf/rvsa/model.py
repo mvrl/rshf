@@ -22,6 +22,8 @@ import math
 import torch.nn.functional as F
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 
 class RVSAConfig(PretrainedConfig):
     """
@@ -236,15 +238,13 @@ class NormalCell(nn.Module):
 class MaskedAutoencoderViTAE(nn.Module, PyTorchModelHubMixin):
     """ Masked Autoencoder with VisionTransformer backbone
     """
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         '''
         @Param kernel: int, control the kernel size in PCM
         @Param mlp_hidden_dim: int, the hidden dimenison of FFN, overwrites mlp ratio, default None 
         '''
         super().__init__()
-        self.config = config
-        if type(config) is dict:
-            self.config = PretrainedConfig.from_dict(config)
+        self.config = as_config(config)
 
         norm_layer = partial(nn.LayerNorm, eps=1e-6)
 

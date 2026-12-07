@@ -14,6 +14,8 @@ from timm.models.vision_transformer import PatchEmbed, Block
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 
 class SatMAEPPConfig(PretrainedConfig):
     """
@@ -210,13 +212,11 @@ class UpsampleBlock(nn.Module):
 class MaskedAutoencoderViT(nn.Module, PyTorchModelHubMixin):
     """ Masked Autoencoder with VisionTransformer backbone
     """
-    def __init__(self, config: PretrainedConfig):
+    def __init__(self, config: ConfigInput):
         super().__init__()
 
+        config = as_config(config)
         self.config = config
-        if type(config) is dict:
-            config = PretrainedConfig.from_dict(config)
-            self.config = config
 
         self.in_c = config.in_chans
 

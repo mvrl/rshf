@@ -1,19 +1,23 @@
+from configparser import ConfigParser
 from pathlib import Path
 import sys
 
+
+ROOT = Path(__file__).resolve().parents[2]
+metadata = ConfigParser()
+metadata.read(ROOT / "setup.cfg")
 
 # -- Project information -----------------------------------------------------
 
 project = "rshf"
 copyright = "2026, rshf contributors"
 author = "rshf contributors"
-release = "0.1"
+release = metadata["metadata"]["version"]
 
 
 # -- General configuration ---------------------------------------------------
 
 # Ensure autodoc can import the local package when building from `docs/`.
-ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 extensions = [
@@ -30,10 +34,6 @@ autodoc_default_options = {
     "undoc-members": True,
     "show-inheritance": True,
 }
-
-# Allow autodoc to run in docs-only environments without full runtime deps.
-autodoc_mock_imports = ["huggingface_hub"]
-
 
 # -- Options for HTML output -------------------------------------------------
 

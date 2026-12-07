@@ -15,6 +15,8 @@ from torchvision import transforms
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
+from .._config import ConfigInput, as_config
+
 class SentinelNormalize:
     """
     Normalization for Sentinel-2 imagery, inspired from
@@ -136,6 +138,7 @@ class SatMAEConfig(PretrainedConfig):
         self.depth = depth
         self.embed_dim = embed_dim
         self.img_mean = img_mean
+        self.img_std = img_std
         self.img_size = img_size
         self.in_chans = in_chans
         self.mlp_ratio = mlp_ratio
@@ -151,13 +154,11 @@ class SatMAEConfig(PretrainedConfig):
 class MaskedAutoencoderViT(nn.Module, PyTorchModelHubMixin):
     """ Masked Autoencoder with VisionTransformer backbone
     """
-    def __init__(self, config):
+    def __init__(self, config: ConfigInput):
         super().__init__()
 
+        config = as_config(config)
         self.config = config
-        if type(config) is dict:
-            config = PretrainedConfig.from_dict(config)
-            self.config = config
 
         self.in_c = config.in_chans
         self.patch_size = config.patch_size

@@ -7,10 +7,29 @@ functions exposed by ``rshf``.
 Top-level package functions
 ---------------------------
 
+``rshf.list_architectures()``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Return the sorted list of architecture names supported by this installation.
+This works offline and imports no model implementations.
+
+``rshf.list_pretrained(query="")``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Return a list of checkpoint IDs from the curated Hub collection and supported upstream releases.
+The optional substring filter is case-insensitive.
+
+``rshf.from_pretrained(architecture, checkpoint, **kwargs)``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Load weights with the selected architecture's native loader. Pass a Hub ID
+or a local checkpoint directory. For example, ``from_pretrained("presto",
+"MVRL/presto_default_model")`` returns a ``Presto`` model.
+
 ``rshf.list_models(model_name: str) -> None``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Print model repositories in the curated collection whose IDs contain
+Print pretrained checkpoint IDs that contain
 ``model_name``.
 
 .. code-block:: python
@@ -21,8 +40,10 @@ Print model repositories in the curated collection whose IDs contain
 ``rshf.from_config(model_class, repo_id, revision=None, **kwargs)``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Download ``config.json`` from a repository and instantiate ``model_class``
-using that architecture configuration with random weights.
+Construct a model using a Hub configuration, local JSON file, directory
+containing ``config.json``, or dictionary. Pass a class or architecture name.
+Keyword arguments override configuration fields. Individual constructors may
+load their own pretrained backbones.
 
 .. code-block:: python
 
