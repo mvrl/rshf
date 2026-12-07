@@ -12,6 +12,7 @@ _ARCHITECTURES = {
     "clip_text": "clip.CLIPTextModel",
     "clip_vision": "clip.CLIPVisionModel",
     "croma": "croma.CROMA",
+    "dinov3": "dinov3.DINOv3",
     "dinov3_sat": "dinov3_sat.Dinov3_Sat",
     "geoclap": "geoclap.GeoCLAP",
     "geoclip": "geoclip.GeoCLIP",

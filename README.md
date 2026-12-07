@@ -53,6 +53,7 @@ GT-Loc embeds images, times, and coordinates. Load the authors’ release with
 |Climplicit|ICLRW'25|[link](./rshf/climplicit/README.md)
 |CLIP|ICML'21|[link](./rshf/clip/README.md)
 |CROMA|NeurIPS'23|[link](./rshf/croma/README.md)
+|DINOv3 (request access)|arXiv'25|[link](./rshf/dinov3/README.md)
 |DinoV3 Sat||[link](./rshf/dinov3_sat/README.md)
 |GeoCLAP|BMVC'23|[link](./rshf/geoclap/README.md)
 |GeoCLIP|NeurIPS'23|[link](./rshf/geoclip/README.md)
