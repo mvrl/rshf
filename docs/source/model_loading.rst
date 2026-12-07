@@ -46,7 +46,7 @@ Per-model loading reference
      - ``model = CROMA.from_pretrained("<hf-repo-id>")``
    * - DinoV3 Sat
      - ``from rshf.dinov3_sat import Dinov3_Sat``
-     - ``model = Dinov3_Sat.from_pretrained("<hf-repo-id>")``
+     - ``model = Dinov3_Sat()`` (Meta's gated weights: accept the DINOv3 License on Hugging Face and log in first)
    * - GeoCLAP
      - ``from rshf.geoclap import GeoCLAP``
      - ``model = GeoCLAP.from_pretrained("<hf-repo-id>")``
