@@ -1,6 +1,6 @@
 ## Presto
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2304.14065 \
 GitHub: https://github.com/nasaharvest/presto \

@@ -1,6 +1,6 @@
 ## CROMA
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2311.00566 \
 GitHub: https://github.com/antofuller/CROMA \

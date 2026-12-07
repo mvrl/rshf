@@ -1,15 +1,15 @@
-## DINOV3-SAT
+## GeoCLAP
 
-References
+### Citation
 
-Arxiv: https://arxiv.org/abs/2508.10104 \
-GitHub: https://github.com/facebookresearch/dinov3/tree/main \
+Arxiv: https://arxiv.org/abs/2309.10667 \
+GitHub: https://github.com/mvrl/geoclap \
 Citation:
 ```bib
-@article{simeoni2025dinov3,
-  title={DINOv3},
-  author={Sim{\'e}oni, Oriane and Vo, Huy V and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and Jose, Cijo and Khalidov, Vasil and Szafraniec, Marc and Yi, Seungeun and Ramamonjisoa, Micha{\"e}l and others},
-  journal={arXiv preprint arXiv:2508.10104},
-  year={2025}
+@inproceedings{khanal2023soundscape,
+  title={Learning Tri-modal Embeddings for Zero-Shot Soundscape Mapping},
+  author={Khanal, Subash and Sastry, Srikumar and Dhakal, Aayush and Jacobs, Nathan},
+  booktitle={British Machine Vision Conference (BMVC)},
+  year={2023}
 }
 ```
