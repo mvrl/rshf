@@ -16,6 +16,7 @@ The following modules expose the primary model classes:
 - ``rshf.climplicit``
 - ``rshf.clip``
 - ``rshf.croma``
+- ``rshf.dinov3``
 - ``rshf.dinov3_sat``
 - ``rshf.geoclap``
 - ``rshf.geoclip``

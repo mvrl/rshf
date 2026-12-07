@@ -1,1 +1,1 @@
-from transformers import CLIPVisionModel as Sat2Cap
+from .model import Sat2Cap, Sat2CapOutput

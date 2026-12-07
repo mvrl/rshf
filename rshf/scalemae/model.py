@@ -327,9 +327,18 @@ class ScaleMAE_baseline(nn.Module, PyTorchModelHubMixin):
             cls_token_flag = config.cls_token_flag
         self.model = get_ScaleMAE_model(global_pool=global_pool, cls_token=cls_token_flag)
 
-    def forward(self,x,patch_size,input_res=10.0):
+    def forward(self, x, patch_size=None, input_res=10.0):
+        """Embed images at a given ground sample distance.
 
-        input_res = torch.tensor([10.0]).to(x.device)
-        x = self.model(x,input_res=input_res)
-        
-        return x
+        Args:
+            x: (batch, 3, H, W) images.
+            patch_size: unused; kept so existing calls such as ``model(x, 16)`` still work.
+                The patch size is fixed at 16 by the pretrained weights.
+            input_res: ground sample distance in metres per pixel, either one number for the
+                whole batch or a tensor with one value per image. Defaults to 10.0.
+
+        Returns:
+            (batch, 1 + num_patches, 1024) token embeddings (class token first).
+        """
+        input_res = torch.as_tensor(input_res, dtype=torch.float32).reshape(-1)
+        return self.model(x, input_res=input_res)

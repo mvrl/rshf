@@ -44,6 +44,9 @@ Per-model loading reference
    * - CROMA
      - ``from rshf.croma import CROMA``
      - ``model = CROMA.from_pretrained("<hf-repo-id>")``
+   * - DINOv3
+     - ``from rshf.dinov3 import DINOv3``
+     - ``model = DINOv3.from_pretrained("facebook/dinov3-vitl16-pretrain-lvd1689m")`` (gated: request access on Hugging Face first; see ``rshf/dinov3/README.md``)
    * - DinoV3 Sat
      - ``from rshf.dinov3_sat import Dinov3_Sat``
      - ``model = Dinov3_Sat.from_pretrained("<hf-repo-id>")``
