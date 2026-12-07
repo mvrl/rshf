@@ -86,6 +86,9 @@ source tree. The table below points to those model-specific references.
    * - TaxaBind
      - WACV'25
      - ``rshf/taxabind/README.md``
+   * - TTE
+     - ECCV'26
+     - ``rshf/tte/README.md``
 
 Model collection
 ----------------
