@@ -92,7 +92,7 @@ Not specific to geospatial data; included because they are common baselines and 
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|
 |[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md#ground-image)||[✓](./rshf/bioclip/README.md#text)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
 |[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md#ground-image)||[✓](./rshf/clip/README.md#text)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
-|[DINOv3](./rshf/dinov3/README.md)||[✓](./rshf/dinov3/README.md)|||||request access first|arXiv'25|[cite](./rshf/dinov3/README.md#citation)|
+|[DINOv3](./rshf/dinov3/README.md)||[✓](./rshf/dinov3/README.md#ground-image)|||||request access first|arXiv'25|[cite](./rshf/dinov3/README.md#citation)|
 |[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md#ground-image)||[✓](./rshf/rcme/README.md#text)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
 |[SigLIP 2](./rshf/siglip2/README.md)||[✓](./rshf/siglip2/README.md#ground-image)||[✓](./rshf/siglip2/README.md#text)||||arXiv'25|[cite](./rshf/siglip2/README.md#citation)|
 

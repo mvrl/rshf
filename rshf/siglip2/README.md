@@ -2,6 +2,8 @@
 
 Google's SigLIP 2 image and text encoders. General-purpose, not specific to geospatial data. 17 checkpoints (base, large, so400m and giant, at 224–512 px, plus "naflex" variants that keep the image's aspect ratio); see `rshf.siglip2.CHECKPOINTS`. Apache-2.0, no access request needed. rshf loads the weights from Google's repos.
 
+### Load
+
 #### Ground image
 
 ```python
