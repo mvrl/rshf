@@ -1,6 +1,6 @@
 ## DinoV3-Sat
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2508.10104 \
 GitHub: https://github.com/facebookresearch/dinov3 \

@@ -1,6 +1,6 @@
 ## SatMAE++
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2403.05419 \
 GitHub: https://github.com/techmn/satmae_pp \
