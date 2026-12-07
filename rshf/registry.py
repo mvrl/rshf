@@ -37,6 +37,7 @@ _ARCHITECTURES = {
     "sinr": "sinr.SINR",
     "streetclip": "streetclip.StreetCLIP",
     "taxabind": "taxabind.TaxaBind",
+    "tte": "tte.TTE",
 }
 
 

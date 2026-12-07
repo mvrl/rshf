@@ -119,6 +119,9 @@ Per-model loading reference
    * - TaxaBind
      - ``from rshf.taxabind import TaxaBind``
      - ``model = TaxaBind(config)``
+   * - TTE
+     - ``from rshf.tte import TTE``
+     - ``model = TTE.from_pretrained("MVRL/TTE")``
 
 Additional CLIP exports
 -----------------------
