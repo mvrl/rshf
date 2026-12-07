@@ -57,42 +57,42 @@ GT-Loc embeds images, times, and coordinates. Load the authors’ release with
 
 ### Models
 
-Each row lists the inputs rshf can embed with that model; click a check mark for the model's page. **(✓)** means the paper's model also takes that input, but rshf does not load that encoder yet. To cite a model, click **cite** in its row, see [Citing](#citing) below, or use [CITATIONS.bib](./CITATIONS.bib).
+Each row lists the inputs rshf can embed with that model; click a check mark to see how to load that model for that input. **(✓)** means the paper's model also takes that input, but rshf does not load that encoder yet. To cite a model, click **cite** in its row, see [Citing](#citing) below, or use [CITATIONS.bib](./CITATIONS.bib).
 
 #### Geospatial encoders
 
 |Model|Overhead image|Ground image|Location|Text|Audio|Other|Venue|Citation|
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|
-|[CROMA](./rshf/croma/README.md)|[✓](./rshf/croma/README.md)|||||optical + SAR|NeurIPS'23|[cite](./rshf/croma/README.md#citation)|
-|[DinoV3 Sat](./rshf/dinov3_sat/README.md)|[✓](./rshf/dinov3_sat/README.md)||||||arXiv'25|[cite](./rshf/dinov3_sat/README.md#citation)|
-|[Presto](./rshf/presto/README.md)|[✓](./rshf/presto/README.md)|||||pixel time series|arXiv'23|[cite](./rshf/presto/README.md#citation)|
-|[Prithvi](./rshf/prithvi/README.md)|[✓](./rshf/prithvi/README.md)|||||multi-temporal|arXiv'23|[cite](./rshf/prithvi/README.md#citation)|
-|[RVSA](./rshf/rvsa/README.md)|[✓](./rshf/rvsa/README.md)||||||TGRS'22|[cite](./rshf/rvsa/README.md#citation)|
-|[SatMAE](./rshf/satmae/README.md)|[✓](./rshf/satmae/README.md)||||||NeurIPS'22|[cite](./rshf/satmae/README.md#citation)|
-|[SatMAE++](./rshf/satmaepp/README.md)|[✓](./rshf/satmaepp/README.md)||||||CVPR'24|[cite](./rshf/satmaepp/README.md#citation)|
-|[ScaleMAE](./rshf/scalemae/README.md)|[✓](./rshf/scalemae/README.md)||||||ICCV'23|[cite](./rshf/scalemae/README.md#citation)|
-|[Climplicit](./rshf/climplicit/README.md)|||[✓](./rshf/climplicit/README.md)|||month|ICLRW'25|[cite](./rshf/climplicit/README.md#citation)|
-|[GeoCLIP](./rshf/geoclip/README.md)||(✓)|[✓](./rshf/geoclip/README.md)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
+|[CROMA](./rshf/croma/README.md)|[✓](./rshf/croma/README.md#overhead-image)|||||optical + SAR|NeurIPS'23|[cite](./rshf/croma/README.md#citation)|
+|[DinoV3 Sat](./rshf/dinov3_sat/README.md)|[✓](./rshf/dinov3_sat/README.md#overhead-image)||||||arXiv'25|[cite](./rshf/dinov3_sat/README.md#citation)|
+|[Presto](./rshf/presto/README.md)|[✓](./rshf/presto/README.md#overhead-image)|||||pixel time series|arXiv'23|[cite](./rshf/presto/README.md#citation)|
+|[Prithvi](./rshf/prithvi/README.md)|[✓](./rshf/prithvi/README.md#overhead-image)|||||multi-temporal|arXiv'23|[cite](./rshf/prithvi/README.md#citation)|
+|[RVSA](./rshf/rvsa/README.md)|[✓](./rshf/rvsa/README.md#overhead-image)||||||TGRS'22|[cite](./rshf/rvsa/README.md#citation)|
+|[SatMAE](./rshf/satmae/README.md)|[✓](./rshf/satmae/README.md#overhead-image)||||||NeurIPS'22|[cite](./rshf/satmae/README.md#citation)|
+|[SatMAE++](./rshf/satmaepp/README.md)|[✓](./rshf/satmaepp/README.md#overhead-image)||||||CVPR'24|[cite](./rshf/satmaepp/README.md#citation)|
+|[ScaleMAE](./rshf/scalemae/README.md)|[✓](./rshf/scalemae/README.md#overhead-image)||||||ICCV'23|[cite](./rshf/scalemae/README.md#citation)|
+|[Climplicit](./rshf/climplicit/README.md)|||[✓](./rshf/climplicit/README.md#location)|||month|ICLRW'25|[cite](./rshf/climplicit/README.md#citation)|
+|[GeoCLIP](./rshf/geoclip/README.md)||(✓)|[✓](./rshf/geoclip/README.md#location)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
 |[GT-Loc](./rshf/gtloc/README.md)||[✓](./rshf/gtloc/README.md)|[✓](./rshf/gtloc/README.md)|||time of day/year|ICCV'25|[cite](./rshf/gtloc/README.md#citation-and-license)|
-|[RANGE](./rshf/range/README.md)|||[✓](./rshf/range/README.md)||||CVPR'25|[cite](./rshf/range/README.md#citation)|
-|[SatClip](./rshf/satclip/README.md)|(✓)||[✓](./rshf/satclip/README.md)||||AAAI'25|[cite](./rshf/satclip/README.md#citation)|
-|[SINR](./rshf/sinr/README.md)|||[✓](./rshf/sinr/README.md)||||ICML'23|[cite](./rshf/sinr/README.md#citation)|
-|[GeoCLAP](./rshf/geoclap/README.md)|(✓)|||(✓)|[✓](./rshf/geoclap/README.md)||BMVC'23|[cite](./rshf/geoclap/README.md#citation)|
-|[ProM3E](./rshf/prom3e/README.md)||||||TaxaBind embeddings|CVPR'26|[cite](./rshf/prom3e/README.md#citation)|
-|[RemoteCLIP](./rshf/remoteclip/README.md)|[✓](./rshf/remoteclip/README.md)|||[✓](./rshf/remoteclip/README.md)|||TGRS'24|[cite](./rshf/remoteclip/README.md#citation)|
-|[Sat2Cap](./rshf/sat2cap/README.md)|[✓](./rshf/sat2cap/README.md)|||(✓)|||EarthVision'24|[cite](./rshf/sat2cap/README.md#citation)|
-|[SenCLIP](./rshf/senclip/README.md)|[✓](./rshf/senclip/README.md)|||[✓](./rshf/senclip/README.md)|||WACV'25|[cite](./rshf/senclip/README.md#citation)|
-|[StreetCLIP](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md)|||arXiv'23|[cite](./rshf/streetclip/README.md#citation)|
-|[TaxaBind](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md)|environment|WACV'25|[cite](./rshf/taxabind/README.md#citation)|
+|[RANGE](./rshf/range/README.md)|||[✓](./rshf/range/README.md#location)||||CVPR'25|[cite](./rshf/range/README.md#citation)|
+|[SatClip](./rshf/satclip/README.md)|(✓)||[✓](./rshf/satclip/README.md#location)||||AAAI'25|[cite](./rshf/satclip/README.md#citation)|
+|[SINR](./rshf/sinr/README.md)|||[✓](./rshf/sinr/README.md#location)||||ICML'23|[cite](./rshf/sinr/README.md#citation)|
+|[GeoCLAP](./rshf/geoclap/README.md)|(✓)|||(✓)|[✓](./rshf/geoclap/README.md#audio)||BMVC'23|[cite](./rshf/geoclap/README.md#citation)|
+|[ProM3E](./rshf/prom3e/README.md)||||||[TaxaBind embeddings](./rshf/prom3e/README.md#embeddings)|CVPR'26|[cite](./rshf/prom3e/README.md#citation)|
+|[RemoteCLIP](./rshf/remoteclip/README.md)|[✓](./rshf/remoteclip/README.md#overhead-image)|||[✓](./rshf/remoteclip/README.md#text)|||TGRS'24|[cite](./rshf/remoteclip/README.md#citation)|
+|[Sat2Cap](./rshf/sat2cap/README.md)|[✓](./rshf/sat2cap/README.md#overhead-image)|||(✓)|||EarthVision'24|[cite](./rshf/sat2cap/README.md#citation)|
+|[SenCLIP](./rshf/senclip/README.md)|[✓](./rshf/senclip/README.md#overhead-image)|||[✓](./rshf/senclip/README.md#text)|||WACV'25|[cite](./rshf/senclip/README.md#citation)|
+|[StreetCLIP](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md#ground-image)||[✓](./rshf/streetclip/README.md#text)|||arXiv'23|[cite](./rshf/streetclip/README.md#citation)|
+|[TaxaBind](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md#overhead-image)|[✓](./rshf/taxabind/README.md#ground-image)|[✓](./rshf/taxabind/README.md#location)|[✓](./rshf/taxabind/README.md#text)|[✓](./rshf/taxabind/README.md#audio)|[environment](./rshf/taxabind/README.md#environment)|WACV'25|[cite](./rshf/taxabind/README.md#citation)|
 
 #### General-purpose encoders
 Not specific to geospatial data; included because they are common baselines and building blocks for the models above.
 
 |Model|Overhead image|Ground image|Location|Text|Audio|Other|Venue|Citation|
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|
-|[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
-|[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md)||[✓](./rshf/clip/README.md)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
-|[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
+|[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md#ground-image)||[✓](./rshf/bioclip/README.md#text)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
+|[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md#ground-image)||[✓](./rshf/clip/README.md#text)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
+|[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md#ground-image)||[✓](./rshf/rcme/README.md#text)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
 
 ### Citing
 
