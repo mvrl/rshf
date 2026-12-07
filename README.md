@@ -17,6 +17,8 @@ A model belongs in rshf if:
 
 General-purpose encoders should be thin wrappers around `transformers`, `open_clip` or `timm`, added when people actually use them as baselines or building blocks. Training code and datasets are out of scope.
 
+To add a model or propose one, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ### Installation
 
 ```bash
