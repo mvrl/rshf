@@ -82,6 +82,7 @@ Each row lists the inputs rshf can embed with that model; click a check mark to 
 |[ProM3E](./rshf/prom3e/README.md)||||||[TaxaBind embeddings](./rshf/prom3e/README.md#embeddings)|CVPR'26|[cite](./rshf/prom3e/README.md#citation)|
 |[RemoteCLIP](./rshf/remoteclip/README.md)|[✓](./rshf/remoteclip/README.md#overhead-image)|||[✓](./rshf/remoteclip/README.md#text)|||TGRS'24|[cite](./rshf/remoteclip/README.md#citation)|
 |[Sat2Cap](./rshf/sat2cap/README.md)|[✓](./rshf/sat2cap/README.md#overhead-image)|||(✓)|||EarthVision'24|[cite](./rshf/sat2cap/README.md#citation)|
+|[Sat2Sound](./rshf/sat2sound/README.md)|[✓](./rshf/sat2sound/README.md#overhead-image)|||[✓](./rshf/sat2sound/README.md#text)|[✓](./rshf/sat2sound/README.md#audio)|location, month, hour|EarthVision'26|[cite](./rshf/sat2sound/README.md#citation)|
 |[SenCLIP](./rshf/senclip/README.md)|[✓](./rshf/senclip/README.md#overhead-image)|||[✓](./rshf/senclip/README.md#text)|||WACV'25|[cite](./rshf/senclip/README.md#citation)|
 |[StreetCLIP](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md#ground-image)||[✓](./rshf/streetclip/README.md#text)|||arXiv'23|[cite](./rshf/streetclip/README.md#citation)|
 |[TaxaBind](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md#overhead-image)|[✓](./rshf/taxabind/README.md#ground-image)|[✓](./rshf/taxabind/README.md#location)|[✓](./rshf/taxabind/README.md#text)|[✓](./rshf/taxabind/README.md#audio)|[environment](./rshf/taxabind/README.md#environment)|WACV'25|[cite](./rshf/taxabind/README.md#citation)|
@@ -335,6 +336,17 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
   booktitle={IEEE/ISPRS Workshop: Large Scale Computer Vision for Remote Sensing (EARTHVISION)},
   pages={533--542},
   year={2024}
+}
+```
+</details>
+<details><summary>Sat2Sound</summary>
+
+```bibtex
+@inproceedings{khanal2026sat2sound,
+  title={{Sat2Sound}: A Unified Framework for Zero-Shot Soundscape Mapping},
+  author={Khanal, Subash and Sastry, Srikumar and Dhakal, Aayush and Ahmad, Adeel and Stylianou, Abby and Jacobs, Nathan},
+  booktitle={IEEE/ISPRS Workshop: Large Scale Computer Vision for Remote Sensing (EarthVision)},
+  year={2026}
 }
 ```
 </details>

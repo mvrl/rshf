@@ -83,6 +83,9 @@ Per-model loading reference
    * - Sat2Cap
      - ``from rshf.sat2cap import Sat2Cap``
      - ``model = Sat2Cap.from_pretrained("<hf-repo-id>")``
+   * - Sat2Sound
+     - ``from rshf.sat2sound import Sat2Sound``
+     - ``model = Sat2Sound.from_pretrained("MVRL/sat2sound", variant="bingmap_withmeta")``
    * - SatClip
      - ``from rshf.satclip import SatClip``
      - ``model = SatClip.from_pretrained("<hf-repo-id>")``

@@ -25,6 +25,7 @@ _ARCHITECTURES = {
     "remoteclip": "remoteclip.RemoteCLIP",
     "rvsa": "rvsa.RVSA",
     "sat2cap": "sat2cap.Sat2Cap",
+    "sat2sound": "sat2sound.Sat2Sound",
     "satclip": "satclip.SatClip",
     "satmae": "satmae.SatMAE",
     "satmae_fine_ms": "satmae.SatMAE_Fine_MS",
