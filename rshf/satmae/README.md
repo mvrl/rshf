@@ -1,6 +1,6 @@
 ## SatMAE
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2207.08051 \
 GitHub: https://github.com/sustainlab-group/SatMAE \

@@ -1,6 +1,6 @@
 ## RemoteCLIP
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2306.11029 \
 GitHub: https://github.com/ChenDelong1999/RemoteCLIP \

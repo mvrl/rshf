@@ -1,6 +1,6 @@
 ## CLIP
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2103.00020 \
 GitHub: https://github.com/OpenAI/CLIP \

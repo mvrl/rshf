@@ -1,6 +1,6 @@
 ## ProM3E
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2511.02946 \
 GitHub: https://github.com/mvrl/proM3E \

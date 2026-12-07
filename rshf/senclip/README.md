@@ -1,6 +1,6 @@
 ## SenCLIP
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2412.08536 \
 GitHub: https://github.com/pallavijain-pj/SenCLIP/tree/main \

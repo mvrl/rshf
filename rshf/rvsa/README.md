@@ -1,6 +1,6 @@
 ## RVSA
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2208.03987 \
 GitHub: https://github.com/ViTAE-Transformer/Remote-Sensing-RVSA \

@@ -1,6 +1,6 @@
 ## Sat2Cap
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2307.15904 \
 GitHub: https://github.com/mvrl/Sat2Cap \

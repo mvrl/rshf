@@ -1,6 +1,6 @@
 # TaxaBind
 
-References
+### Citation
 
 Arxiv:  \
 GitHub: https://github.com/mvrl/TaxaBind \

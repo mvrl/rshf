@@ -1,6 +1,6 @@
 ## RCME
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2506.21476 \
 GitHub: https://github.com/mvrl/RCME \

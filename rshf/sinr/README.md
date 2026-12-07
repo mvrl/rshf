@@ -1,6 +1,6 @@
 ## SINR
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2306.02564 \
 GitHub: https://github.com/elijahcole/sinr \

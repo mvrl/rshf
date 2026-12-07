@@ -1,6 +1,6 @@
 ## GeoCLIP
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2309.16020 \
 GitHub: https://github.com/VicenteVivan/geo-clip \

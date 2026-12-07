@@ -1,6 +1,6 @@
 ## SatClip
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2311.17179 \
 GitHub: https://github.com/microsoft/satclip \

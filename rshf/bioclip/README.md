@@ -1,6 +1,6 @@
 ## BioCLIP
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2311.18803 \
 GitHub: https://github.com/Imageomics/BioCLIP \
