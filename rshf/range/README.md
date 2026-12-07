@@ -55,7 +55,7 @@ You can also provide a custom database path:
 embeddings = model(locs, db_path="/path/to/range_db_large.npz")
 ```
 
-### References
+### Citation
 
 **Paper**: https://arxiv.org/abs/2502.19781 \
 **GitHub**: https://github.com/mvrl/RANGE \

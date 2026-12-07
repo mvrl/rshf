@@ -1,6 +1,6 @@
 ## Prithvi
 
-References
+### Citation
 
 Arxiv: https://arxiv.org/abs/2310.18660 \
 GitHub: https://github.com/isaaccorley/prithvi-pytorch/tree/main \
