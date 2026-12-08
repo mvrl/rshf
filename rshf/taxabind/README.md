@@ -120,10 +120,28 @@ from rshf.taxabind import TaxaBind
 config = json.load(open(hf_hub_download("MVRL/taxabind-config", "config.json")))
 taxabind = TaxaBind(config)
 model = taxabind.get_env_encoder()
-# Input: 20 environmental (climate) features per location, prepared as in the TaxaBind repo.
-# rshf does not compute these features yet.
+# Input: 20 environmental features per location (see below for how to get them).
 env_features = torch.randn(1, 20)
 with torch.no_grad():
     emb = model(env_features, return_feats=True)
 print(emb.shape)  # torch.Size([1, 512])
+```
+
+The 20 features are SINR's environmental raster (`bioclim_elevation_scaled.npy`): WorldClim 2.1 at 5 arc-minutes, elevation followed by the 19 bioclimatic variables BIO1–BIO19, each standardized to zero mean and unit variance over land, with missing values (ocean) set to 0. Build the raster with SINR's [instructions](https://github.com/elijahcole/sinr/blob/main/data/README.md#environmental-features) (`data/env/format_env_feats.py`), then look up each location's cell the way TaxaBind did in training:
+
+```python
+import numpy as np
+import torch
+
+env = torch.tensor(np.load("bioclim_elevation_scaled.npy"), dtype=torch.float32)  # (H, W, 20)
+env[torch.isnan(env)] = 0.0
+
+def env_features(lat, lon):
+    """Nearest raster cell for each (lat, lon) in degrees -> (N, 20)."""
+    lat, lon = torch.as_tensor(lat, dtype=torch.float32), torch.as_tensor(lon, dtype=torch.float32)
+    x = ((lon + 180.0) * env.shape[1] / 360.0).long().clamp(0, env.shape[1] - 1)
+    y = ((90.0 - lat) * env.shape[0] / 180.0).long().clamp(0, env.shape[0] - 1)
+    return env[y, x]
+
+feats = env_features([38.63], [-90.20])  # St. Louis -> torch.Size([1, 20])
 ```
