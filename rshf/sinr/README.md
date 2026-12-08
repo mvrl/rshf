@@ -1,5 +1,7 @@
 ## SINR
 
+Licence: MIT, from the [SINR repository](https://github.com/elijahcole/sinr/blob/main/LICENSE). The `MVRL/sinr-*` weights are converted from the authors' [pretrained models](https://data.caltech.edu/records/dk5g7-rhq64) on CaltechDATA.
+
 ### Citation
 
 Arxiv: https://arxiv.org/abs/2306.02564 \
