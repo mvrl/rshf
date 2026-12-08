@@ -89,6 +89,7 @@ _ARCHITECTURES = {
     "streetclip": "streetclip.StreetCLIP",
     "taxabind": "taxabind.TaxaBind",
     "tte": "tte.TTE",
+    "workman2015": "workman2015.Workman2015",
 }
 
 

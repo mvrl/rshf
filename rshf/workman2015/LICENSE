@@ -1,0 +1,22 @@
+Licensing for Workman et al. (ICCV 2015) / Deeply Found (`rshf.workman2015`)
+
+- Code in `rshf/workman2015/` and newly trained PyTorch checkpoints
+  (`MVRL/workman2015-repro`, `MVRL/workman2015-modern`): Apache License 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0).
+- Converted legacy Caffe weights (`MVRL/workman2015-legacy`, converted from
+  https://github.com/scottworkman/deeplyfound): Creative Commons
+  Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format
+- Adapt — remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made.
+- NonCommercial — You may not use the material for commercial purposes.
+
+Full license text:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
