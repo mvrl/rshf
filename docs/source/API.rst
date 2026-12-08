@@ -13,6 +13,7 @@ Model entry-point modules
 The following modules expose the primary model classes:
 
 - ``rshf.bioclip``
+- ``rshf.bioclip2``
 - ``rshf.climplicit``
 - ``rshf.clip``
 - ``rshf.croma``

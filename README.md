@@ -95,6 +95,7 @@ Not specific to geospatial data; included because they are common baselines and 
 |Model|Overhead image|Ground image|Location|Text|Audio|Other|Venue|Citation|
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|
 |[BioCLIP](./rshf/bioclip/README.md)||[✓](./rshf/bioclip/README.md#ground-image)||[✓](./rshf/bioclip/README.md#text)|||CVPR'24|[cite](./rshf/bioclip/README.md#citation)|
+|[BioCLIP 2](./rshf/bioclip2/README.md)||[✓](./rshf/bioclip2/README.md#ground-image)||[✓](./rshf/bioclip2/README.md#text)|||NeurIPS'25|[cite](./rshf/bioclip2/README.md#citation)|
 |[CLIP](./rshf/clip/README.md)||[✓](./rshf/clip/README.md#ground-image)||[✓](./rshf/clip/README.md#text)|||ICML'21|[cite](./rshf/clip/README.md#citation)|
 |[DINOv3](./rshf/dinov3/README.md)||[✓](./rshf/dinov3/README.md#ground-image)|||||request access first|arXiv'25|[cite](./rshf/dinov3/README.md#citation)|
 |[RCME](./rshf/rcme/README.md)||[✓](./rshf/rcme/README.md#ground-image)||[✓](./rshf/rcme/README.md#text)|||ICCV'25|[cite](./rshf/rcme/README.md#citation)|
@@ -399,6 +400,20 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
   author = {Samuel Stevens and Jiaman Wu and Matthew J Thompson and Elizabeth G Campolongo and Chan Hee Song and David Edward Carlyn and Li Dong and Wasila M Dahdul and Charles Stewart and Tanya Berger-Wolf and Wei-Lun Chao and Yu Su},
   booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   year = {2024}
+}
+```
+</details>
+
+<details><summary>BioCLIP 2</summary>
+
+```bibtex
+@inproceedings{gu2025bioclip2,
+  title={{BioCLIP} 2: Emergent Properties from Scaling Hierarchical Contrastive Learning},
+  author={Gu, Jianyang and Stevens, Sam and Campolongo, Elizabeth and Thompson, Matthew and Zhang, Net and Wu, Jiaman and Kopanev, Andrei and Mai, Zheda and White, Alexander and Balhoff, James and Dahdul, Wasila and Rubenstein, Daniel and Lapp, Hilmar and Berger-Wolf, Tanya and Chao, Wei-Lun and Su, Yu},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={38},
+  pages={102778--102811},
+  year={2025}
 }
 ```
 </details>

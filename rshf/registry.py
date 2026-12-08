@@ -7,6 +7,7 @@ GTLOC_CHECKPOINT = "dshatwell23/gtloc"
 
 _ARCHITECTURES = {
     "bioclip": "bioclip.BioCLIP",
+    "bioclip2": "bioclip2.BioCLIP2",
     "climplicit": "climplicit.Climplicit",
     "clip": "clip.CLIPModel",
     "clip_text": "clip.CLIPTextModel",
