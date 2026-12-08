@@ -1,5 +1,7 @@
 ## RemoteCLIP
 
+Licence: Apache-2.0, from the [RemoteCLIP repository](https://github.com/ChenDelong1999/RemoteCLIP/blob/main/LICENSE). The `MVRL/remote-clip-*` weights are converted from the authors' checkpoints at [chendelong/RemoteCLIP](https://huggingface.co/chendelong/RemoteCLIP).
+
 ### Citation
 
 Arxiv: https://arxiv.org/abs/2306.11029 \
