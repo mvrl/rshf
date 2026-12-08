@@ -17,7 +17,7 @@ Citation:
 
 ### Load
 
-Sat2Cap overhead-image encoder, via `transformers`. Each example runs as-is; replace the random inputs with your data.
+Sat2Cap maps an overhead image into the embedding space of OpenAI's CLIP ViT-B/32 (`openai/clip-vit-base-patch32`), so CLIP's own text encoder is Sat2Cap's text encoder: compare `image_embeds` with CLIP ViT-B/32 text embeddings, both L2-normalized, as the Sat2Cap repository does. Each example runs as-is; replace the random inputs with your data.
 
 #### Overhead image
 
@@ -35,4 +35,19 @@ with torch.no_grad():
     out = model(**processor(images=image, return_tensors="pt"))
 print(out.image_embeds.shape)  # torch.Size([1, 512]), in CLIP's embedding space
 # out.pooler_output is the 768-d feature before the projection (what older rshf versions returned).
+```
+
+#### Text
+
+```python
+import torch
+from rshf.clip import CLIPModel, CLIPProcessor
+
+# Sat2Cap was trained into the space of CLIP ViT-B/32; use its text encoder for captions.
+clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
+processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+with torch.no_grad():
+    out = clip.get_text_features(**processor(text=["a busy street with shops"], return_tensors="pt", padding=True))
+emb = out if torch.is_tensor(out) else out.pooler_output  # transformers 5 returns an output object
+print(emb.shape)  # torch.Size([1, 512]); compare with Sat2Cap's image_embeds after L2-normalizing both
 ```
