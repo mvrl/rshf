@@ -36,6 +36,12 @@ class SigLIP2LoadingTests(unittest.TestCase):
         rshf.from_pretrained("siglip2", "google/siglip2-so400m-patch14-384")
         self.auto_model.assert_called_with("google/siglip2-so400m-patch14-384")
 
+    def test_processor_and_weights_use_the_same_download_options(self):
+        options = dict(revision="v1", cache_dir="cache", local_files_only=True)
+        rshf.from_pretrained("siglip2", DEFAULT, **options)
+        self.auto_model.assert_called_once_with(DEFAULT, **options)
+        self.auto_proc.assert_called_once_with(DEFAULT, **options)
+
     def test_features_from_tensor_or_output_object(self):
         model = SigLIP2()
         self.assertEqual(model.encode_image([object()]).shape, (1, 768))

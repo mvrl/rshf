@@ -87,10 +87,12 @@ class Sat2SoundTests(unittest.TestCase):
         try:
             with torch.no_grad():
                 emb = self.model.encode_text(["birds", "waves on a beach"])
+                alone = self.model.encode_text("birds")
         finally:
             self.model._text = None
         self.assertEqual(tuple(emb.shape), (2, 1024))
         torch.testing.assert_close(emb.norm(dim=-1), torch.ones(2))
+        torch.testing.assert_close(emb[:1], alone)
 
     def test_load_lightning_checkpoint(self):
         state = {k: v.clone() for k, v in self.model.state_dict().items()}
@@ -98,11 +100,20 @@ class Sat2SoundTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "bingmap_withmeta.ckpt")
             torch.save({"state_dict": state, "hyper_parameters": HPARAMS}, path)
-            loaded = Sat2Sound.from_pretrained(path)
+            with patch("rshf.sat2sound.model.torch.load", wraps=torch.load) as load:
+                loaded = Sat2Sound.from_pretrained(path)
+            load.assert_called_once_with(path, map_location="cpu", weights_only=True)
+            options = dict(revision="v1", cache_dir=d, local_files_only=True)
             with patch("rshf.sat2sound.model.hf_hub_download", return_value=path) as download:
-                via_registry = rshf.from_pretrained("sat2sound", "MVRL/sat2sound", variant="bingmap_withmeta")
-            download.assert_called_once()
-            self.assertEqual(download.call_args[0][1], "sat2sound/bingmap_withmeta.ckpt")
+                via_registry = rshf.from_pretrained("sat2sound", "MVRL/sat2sound", variant="bingmap_withmeta", **options)
+            download.assert_called_once_with("MVRL/sat2sound", "sat2sound/bingmap_withmeta.ckpt", **options)
+            with (
+                patch("transformers.AutoTokenizer.from_pretrained", return_value=_FakeTokenizer()) as tokenizer,
+                patch("transformers.T5EncoderModel.from_pretrained", return_value=_FakeT5()) as encoder,
+            ):
+                via_registry.encode_text("birds")
+            for loader in (tokenizer, encoder):
+                loader.assert_called_once_with("google/flan-t5-large", cache_dir=d, local_files_only=True)
         x = torch.randn(1, 3, 224, 224)
         with torch.no_grad():
             torch.testing.assert_close(loaded.encode_image(x), self.model.encode_image(x))

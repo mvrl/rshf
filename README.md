@@ -21,6 +21,8 @@ To add a model or propose one, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ### Installation
 
+rshf 0.3.0 requires Python 3.12 or newer.
+
 ```bash
 pip install rshf
 ```

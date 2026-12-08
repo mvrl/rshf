@@ -37,6 +37,12 @@ class DINOv3LoadingTests(unittest.TestCase):
         with self.assertRaisesRegex(OSError, "Request access at https://huggingface.co/" + DEFAULT):
             DINOv3()
 
+    def test_download_options_are_forwarded_and_excluded_from_config(self):
+        options = dict(revision="v1", local_files_only=True, token="test-token")
+        model = rshf.from_pretrained("dinov3", DEFAULT, **options)
+        self.auto_model.assert_called_once_with(DEFAULT, **options)
+        self.assertNotIn("test-token", repr(model._hub_mixin_config))
+
 
 if __name__ == "__main__":
     unittest.main()

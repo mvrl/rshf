@@ -12,23 +12,9 @@ from huggingface_hub import PyTorchModelHubMixin
 from torchvision import transforms
 from transformers import AutoModel, PretrainedConfig
 
-from .._config import ConfigInput, as_config
+from .._config import ConfigInput, as_config, hub_loader
+from ..registry import DINOV3_CHECKPOINTS as CHECKPOINTS
 
-
-# Meta's DINOv3 checkpoints trained on web images. The satellite checkpoints
-# (SAT-493M) are in rshf.dinov3_sat.
-CHECKPOINTS = (
-    "facebook/dinov3-vits16-pretrain-lvd1689m",
-    "facebook/dinov3-vits16plus-pretrain-lvd1689m",
-    "facebook/dinov3-vitb16-pretrain-lvd1689m",
-    "facebook/dinov3-vitl16-pretrain-lvd1689m",
-    "facebook/dinov3-vith16plus-pretrain-lvd1689m",
-    "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-    "facebook/dinov3-convnext-tiny-pretrain-lvd1689m",
-    "facebook/dinov3-convnext-small-pretrain-lvd1689m",
-    "facebook/dinov3-convnext-base-pretrain-lvd1689m",
-    "facebook/dinov3-convnext-large-pretrain-lvd1689m",
-)
 
 _ACCESS_HELP = (
     "DINOv3 weights are gated. Request access at https://huggingface.co/{name} "
@@ -71,25 +57,25 @@ class DINOv3(nn.Module, PyTorchModelHubMixin):
         >>> model = DINOv3()  # ViT-L/16
         >>> model = DINOv3.from_pretrained("facebook/dinov3-vitb16-pretrain-lvd1689m")
     """
-    def __init__(self, config: ConfigInput = None):
+    def __init__(self, config: ConfigInput = None, *, _load=hub_loader()):
         super().__init__()
         self.config = DINOv3Config() if config is None else as_config(config)
         try:
-            self.model = AutoModel.from_pretrained(self.config.model_name)
+            self.model = _load(AutoModel.from_pretrained, self.config.model_name)
         except OSError as error:
             if "gated" in str(error).lower() or "401" in str(error) or "403" in str(error):
                 raise OSError(_ACCESS_HELP.format(name=self.config.model_name)) from error
             raise
 
     @classmethod
-    def from_pretrained(cls, pretrained_model_name_or_path=None, *args, **kwargs):
+    def from_pretrained(cls, pretrained_model_name_or_path=None, **kwargs):
         """Load one of Meta's checkpoints by name (see `CHECKPOINTS`); other ids or
         paths use the usual Hub loader."""
         if pretrained_model_name_or_path is None:
-            return cls()
+            return cls(_load=hub_loader(kwargs))
         if str(pretrained_model_name_or_path).startswith("facebook/dinov3-"):
-            return cls(DINOv3Config(model_name=str(pretrained_model_name_or_path)))
-        return super().from_pretrained(pretrained_model_name_or_path, *args, **kwargs)
+            return cls(DINOv3Config(model_name=str(pretrained_model_name_or_path)), _load=hub_loader(kwargs))
+        return super().from_pretrained(pretrained_model_name_or_path, **kwargs)
 
     def transform(self, x, size=224):
         """Resize, center-crop and normalize an RGB tensor with values in [0, 1]."""

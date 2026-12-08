@@ -6,7 +6,10 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Optional, Union
 
-from .registry import GTLOC_CHECKPOINT, PRITHVI2_CHECKPOINTS, _model_class
+from .registry import (
+    BIOCLIP2_CHECKPOINTS, DINOV3_CHECKPOINTS, GTLOC_CHECKPOINT, PRITHVI2_CHECKPOINTS,
+    SAT2SOUND_REPO, SIGLIP2_CHECKPOINTS, _model_class,
+)
 
 
 _COLLECTION = "MVRL/remote-sensing-foundation-models-664e8fcd67d8ca8c03f42d00"
@@ -20,6 +23,10 @@ def list_pretrained(query: str = "") -> list[str]:
     ids = [item.item_id for item in get_collection(_COLLECTION).items if item.item_type == "model"]
     ids.append(GTLOC_CHECKPOINT)
     ids.extend(PRITHVI2_CHECKPOINTS)
+    ids.extend(DINOV3_CHECKPOINTS)
+    ids.extend(SIGLIP2_CHECKPOINTS)
+    ids.extend(BIOCLIP2_CHECKPOINTS)
+    ids.append(SAT2SOUND_REPO)
     return [repo_id for repo_id in dict.fromkeys(ids) if query in repo_id.lower()]
 
 
@@ -88,6 +95,8 @@ def from_config(
         key: value for key, value in _read_config(repo_id, revision).items()
         if not key.startswith("_")
     }
+    if hasattr(model_class, "_config_constructor_fields"):
+        fields = model_class._config_constructor_fields(fields)
     fields.update(kwargs)
 
     # Preserve keyword-style constructors. Most rshf models instead accept the

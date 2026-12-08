@@ -5,30 +5,8 @@ import torch.nn as nn
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import AutoModel, AutoProcessor, PretrainedConfig
 
-from .._config import ConfigInput, as_config
-
-
-# Google's PyTorch SigLIP 2 checkpoints. The "naflex" variants take images at
-# their native aspect ratio; the others resize to the size in the name.
-CHECKPOINTS = (
-    "google/siglip2-base-patch32-256",
-    "google/siglip2-base-patch16-224",
-    "google/siglip2-base-patch16-256",
-    "google/siglip2-base-patch16-384",
-    "google/siglip2-base-patch16-512",
-    "google/siglip2-base-patch16-naflex",
-    "google/siglip2-large-patch16-256",
-    "google/siglip2-large-patch16-384",
-    "google/siglip2-large-patch16-512",
-    "google/siglip2-so400m-patch14-224",
-    "google/siglip2-so400m-patch14-384",
-    "google/siglip2-so400m-patch16-256",
-    "google/siglip2-so400m-patch16-384",
-    "google/siglip2-so400m-patch16-512",
-    "google/siglip2-so400m-patch16-naflex",
-    "google/siglip2-giant-opt-patch16-256",
-    "google/siglip2-giant-opt-patch16-384",
-)
+from .._config import ConfigInput, as_config, hub_loader
+from ..registry import SIGLIP2_CHECKPOINTS as CHECKPOINTS
 
 
 class SigLIP2Config(PretrainedConfig):
@@ -63,21 +41,21 @@ class SigLIP2(nn.Module, PyTorchModelHubMixin):
         >>> image_emb = model.encode_image(images)  # list of PIL images
         >>> text_emb = model.encode_text(["a satellite image of a river"])
     """
-    def __init__(self, config: ConfigInput = None):
+    def __init__(self, config: ConfigInput = None, *, _load=hub_loader()):
         super().__init__()
         self.config = SigLIP2Config() if config is None else as_config(config)
-        self.model = AutoModel.from_pretrained(self.config.model_name)
-        self.processor = AutoProcessor.from_pretrained(self.config.model_name)
+        self.model = _load(AutoModel.from_pretrained, self.config.model_name)
+        self.processor = _load(AutoProcessor.from_pretrained, self.config.model_name)
 
     @classmethod
-    def from_pretrained(cls, pretrained_model_name_or_path=None, *args, **kwargs):
+    def from_pretrained(cls, pretrained_model_name_or_path=None, **kwargs):
         """Load one of Google's checkpoints by name (see `CHECKPOINTS`); other ids or
         paths use the usual Hub loader."""
         if pretrained_model_name_or_path is None:
-            return cls()
+            return cls(_load=hub_loader(kwargs))
         if str(pretrained_model_name_or_path).startswith("google/siglip2-"):
-            return cls(SigLIP2Config(model_name=str(pretrained_model_name_or_path)))
-        return super().from_pretrained(pretrained_model_name_or_path, *args, **kwargs)
+            return cls(SigLIP2Config(model_name=str(pretrained_model_name_or_path)), _load=hub_loader(kwargs))
+        return super().from_pretrained(pretrained_model_name_or_path, **kwargs)
 
     def encode_image(self, images):
         """Embed a PIL image or a list of PIL images."""

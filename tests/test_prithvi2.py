@@ -99,6 +99,11 @@ class PrithviEO2Tests(unittest.TestCase):
                 **SMALL, "decoder_embed_dim": 32, "mask_ratio": 0.75, "bands": ["B02", "B03", "B04", "B05", "B06", "B07"],
                 "mean": HLS_MEAN, "std": HLS_STD}}
             (d / "config.json").write_text(json.dumps(cfg))
+            with patch("huggingface_hub.hf_hub_download", return_value=d / "config.json") as config_download:
+                initialized = rshf.from_config("prithvi2", repo, revision="v1", depth=1)
+            config_download.assert_called_once_with(repo_id=repo, filename="config.json", revision="v1")
+            self.assertEqual(len(initialized.encoder.blocks), 1)
+            self.assertTrue(initialized.has_temporal_encoding)
             torch.save(_official_state(self.model), d / "Prithvi_EO_V2_300M_TL.pt")
             files = {"config.json": d / "config.json", CHECKPOINTS[repo]: d / "Prithvi_EO_V2_300M_TL.pt"}
             with patch("rshf.prithvi2.model.hf_hub_download", side_effect=lambda repo_id, filename, **kw: str(files[filename])) as download:

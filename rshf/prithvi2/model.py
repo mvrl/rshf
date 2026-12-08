@@ -95,6 +95,13 @@ class PrithviEO2(nn.Module, PyTorchModelHubMixin):
 
     # ------------------------------------------------------------------ loading
 
+    @staticmethod
+    def _config_constructor_fields(fields):
+        if "pretrained_cfg" in fields:
+            cfg = fields["pretrained_cfg"]
+            return {key: cfg[key] for key in _CONFIG_FIELDS if key in cfg}
+        return fields
+
     @classmethod
     def from_pretrained(cls, pretrained_model_name_or_path=DEFAULT_CHECKPOINT, *, revision=None,
                         cache_dir=None, local_files_only=False, token=None, **kwargs):
@@ -129,8 +136,7 @@ class PrithviEO2(nn.Module, PyTorchModelHubMixin):
     @classmethod
     def _from_official(cls, config_path, weights_path):
         with open(config_path, encoding="utf-8") as stream:
-            cfg = json.load(stream)["pretrained_cfg"]
-        model = cls(**{key: cfg[key] for key in _CONFIG_FIELDS if key in cfg})
+            model = cls(**cls._config_constructor_fields(json.load(stream)))
         state = torch.load(weights_path, map_location="cpu", weights_only=True)
         # Keep the encoder. The fixed sin-cos position embedding is recomputed, as in the
         # official inference.py, which also drops it from the checkpoint.

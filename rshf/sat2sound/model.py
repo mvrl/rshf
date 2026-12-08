@@ -14,11 +14,10 @@ from huggingface_hub import PyTorchModelHubMixin, hf_hub_download
 from PIL import Image
 from torchvision import transforms
 
+from ..registry import SAT2SOUND_REPO as HUB_REPO
 from ._htsat import HTSAT_Swin_Transformer
 from ._layers import FDT, IMAGE_GSD, SatMAEBackbone, SatMetaEncoder
 
-
-HUB_REPO = "MVRL/sat2sound"
 
 # Checkpoints in MVRL/sat2sound: training imagery x with/without metadata fusion.
 CHECKPOINTS = (
@@ -95,11 +94,12 @@ class Sat2Sound(nn.Module, PyTorchModelHubMixin):
         self.audio_encoder = _AudioEncoder()
         self.fdt = FDT(sd_num=codebook_size, sd_dim=codebook_dim, raw_img_ft_dim=fc_dim)
         self._text = None  # (tokenizer, encoder), loaded on first encode_text
+        self._text_download_options = {}
 
     # ------------------------------------------------------------------ loading
 
     @classmethod
-    def from_pretrained(cls, pretrained_model_name_or_path=HUB_REPO, *args, variant="bingmap_withmeta", **kwargs):
+    def from_pretrained(cls, pretrained_model_name_or_path=HUB_REPO, *, variant="bingmap_withmeta", **kwargs):
         """Load a released checkpoint.
 
         Args:
@@ -109,17 +109,23 @@ class Sat2Sound(nn.Module, PyTorchModelHubMixin):
         """
         name = str(pretrained_model_name_or_path)
         if name.endswith(".ckpt") and os.path.isfile(name):
-            return cls._from_lightning_ckpt(name)
-        if name == HUB_REPO:
+            model = cls._from_lightning_ckpt(name)
+        elif name == HUB_REPO:
             if variant not in CHECKPOINTS:
                 raise ValueError(f"Unknown Sat2Sound checkpoint {variant!r}; choose one of {CHECKPOINTS}")
-            path = hf_hub_download(HUB_REPO, f"sat2sound/{variant}.ckpt", revision=kwargs.get("revision"))
-            return cls._from_lightning_ckpt(path)
-        return super().from_pretrained(pretrained_model_name_or_path, *args, **kwargs)
+            path = hf_hub_download(HUB_REPO, f"sat2sound/{variant}.ckpt", **kwargs)
+            model = cls._from_lightning_ckpt(path)
+        else:
+            model = super().from_pretrained(pretrained_model_name_or_path, **kwargs)
+        # The text backbone lives in a separate repo with its own revisions.
+        model._text_download_options = {
+            key: kwargs[key] for key in ("cache_dir", "local_files_only", "token", "force_download") if key in kwargs
+        }
+        return model
 
     @classmethod
     def _from_lightning_ckpt(cls, path):
-        ckpt = torch.load(path, map_location="cpu", weights_only=False)
+        ckpt = torch.load(path, map_location="cpu", weights_only=True)
         hp = ckpt["hyper_parameters"]
         model = cls(
             sat_type=hp["sat_type"],
@@ -255,8 +261,8 @@ class Sat2Sound(nn.Module, PyTorchModelHubMixin):
         if self._text is None:
             from transformers import AutoTokenizer, T5EncoderModel
 
-            tokenizer = AutoTokenizer.from_pretrained(self.text_backbone)
-            encoder = T5EncoderModel.from_pretrained(self.text_backbone).eval()
+            tokenizer = AutoTokenizer.from_pretrained(self.text_backbone, **self._text_download_options)
+            encoder = T5EncoderModel.from_pretrained(self.text_backbone, **self._text_download_options).eval()
             # Not registered as a submodule: it is frozen and not part of the Sat2Sound weights.
             self._text = (tokenizer, encoder)
         tokenizer, encoder = self._text

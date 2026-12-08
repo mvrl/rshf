@@ -56,7 +56,17 @@ class Sat2CapTests(unittest.TestCase):
             new_tuple = self.model(pixel_values=self.x, return_dict=False)
         self.assertTrue(torch.allclose(new.pooler_output, old.pooler_output))
         self.assertTrue(torch.allclose(new.last_hidden_state, old.last_hidden_state))
-        self.assertTrue(torch.allclose(new_tuple[1], old.pooler_output))  # same tuple position as before
+        torch.testing.assert_close(new_tuple, old.to_tuple())
+
+    def test_tuple_config_and_explicit_override(self):
+        with patch.object(self.model.config, "return_dict", False), torch.no_grad():
+            tokens, pooled = self.model(pixel_values=self.x)
+            structured = self.model(pixel_values=self.x, return_dict=True)
+            with_states = self.model(pixel_values=self.x, output_hidden_states=True)
+        torch.testing.assert_close(tokens, structured.last_hidden_state)
+        torch.testing.assert_close(pooled, structured.pooler_output)
+        self.assertEqual(structured.image_embeds.shape, (2, 16))
+        self.assertEqual(len(with_states), 3)
 
     def test_old_attribute_names(self):
         self.assertIs(self.model.encoder, self.model.vision_model.encoder)

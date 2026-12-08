@@ -1,8 +1,9 @@
 from dataclasses import dataclass
+from inspect import signature
 from typing import Optional, Tuple
 
 import torch
-from transformers import CLIPVisionModelWithProjection
+from transformers import CLIPVisionModel, CLIPVisionModelWithProjection
 from transformers.utils import ModelOutput
 
 
@@ -48,12 +49,17 @@ class Sat2Cap(CLIPVisionModelWithProjection):
         return self.vision_model.post_layernorm
 
     def forward(self, pixel_values=None, return_dict=None, **kwargs):
+        # Older Transformers towers take return_dict directly, 4.57 always
+        # returns a ModelOutput, and 5.x handles return_dict on CLIPVisionModel.
+        if isinstance(self.vision_model, CLIPVisionModel) or "return_dict" in signature(self.vision_model.forward).parameters:
+            kwargs["return_dict"] = True
         vision_outputs = self.vision_model(pixel_values=pixel_values, **kwargs)
-        output = Sat2CapOutput(
+        if not (self.config.return_dict if return_dict is None else return_dict):
+            return vision_outputs.to_tuple()
+        return Sat2CapOutput(
             last_hidden_state=vision_outputs.last_hidden_state,
             pooler_output=vision_outputs.pooler_output,
             hidden_states=vision_outputs.hidden_states,
             attentions=vision_outputs.attentions,
             image_embeds=self.visual_projection(vision_outputs.pooler_output),
         )
-        return output.to_tuple() if return_dict is False else output

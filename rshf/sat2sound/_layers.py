@@ -233,8 +233,7 @@ class QueryModel(nn.Module):
         """ft: (batch, tokens, ft_dim); sd: (codes, sd_dim); mask: (batch, tokens), True for real tokens."""
         inner_dot = torch.matmul(self.q_map(ft), sd.t().unsqueeze(0)) / math.sqrt(self.att_dim)
         if mask is not None:
-            # As in FDT, padded tokens get a score of 0 (not -inf) before max pooling.
-            inner_dot = inner_dot * mask.unsqueeze(-1).to(inner_dot.dtype)
+            inner_dot = inner_dot.masked_fill(~mask.unsqueeze(-1), float("-inf"))
         inner_dot = (inner_dot / self.temperature).max(1)[0]
         return self.att_activation(inner_dot) @ sd
 

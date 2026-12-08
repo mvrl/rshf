@@ -45,6 +45,15 @@ class BioCLIP2Tests(unittest.TestCase):
         rshf.from_pretrained("bioclip2", "imageomics/bioclip-2.5-vith14")
         self.create.assert_called_with("hf-hub:imageomics/bioclip-2.5-vith14")
 
+    def test_download_options(self):
+        name = CHECKPOINTS[0]
+        with self.assertRaisesRegex(TypeError, "local_files_only.*revision"):
+            rshf.from_pretrained("bioclip2", name, revision="v1", local_files_only=True)
+        self.create.assert_not_called()
+        rshf.from_pretrained("bioclip2", name, cache_dir="cache")
+        self.create.assert_called_once_with(f"hf-hub:{name}", cache_dir="cache")
+        self.tok.assert_called_once_with(f"hf-hub:{name}", cache_dir="cache")
+
     def test_encode_helpers(self):
         model = BioCLIP2()
         self.assertEqual(tuple(model.encode_image(object()).shape), (1, 768))

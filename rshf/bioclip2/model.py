@@ -5,14 +5,8 @@ import torch.nn as nn
 from huggingface_hub import PyTorchModelHubMixin
 from transformers import PretrainedConfig
 
-from .._config import ConfigInput, as_config
-
-
-# Imageomics' BioCLIP 2 checkpoints on the Hugging Face Hub (MIT).
-CHECKPOINTS = (
-    "imageomics/bioclip-2",            # ViT-L/14, 768-d embeddings
-    "imageomics/bioclip-2.5-vith14",   # ViT-H/14, 1024-d embeddings
-)
+from .._config import ConfigInput, as_config, hub_loader
+from ..registry import BIOCLIP2_CHECKPOINTS as CHECKPOINTS
 
 
 class BioCLIP2Config(PretrainedConfig):
@@ -49,25 +43,26 @@ class BioCLIP2(nn.Module, PyTorchModelHubMixin):
         >>> image_emb = model.encode_image(images)  # list of PIL images
         >>> text_emb = model.encode_text(["a photo of Danaus plexippus"])
     """
-    def __init__(self, config: ConfigInput = None):
+    def __init__(self, config: ConfigInput = None, *, _load=hub_loader()):
         super().__init__()
         import open_clip
 
         self.config = BioCLIP2Config() if config is None else as_config(config)
         name = _hub_name(self.config.model_name)
-        self.model, _, self.preprocess = open_clip.create_model_and_transforms(name)
-        self.tokenizer = open_clip.get_tokenizer(name)
+        self.model, _, self.preprocess = _load(open_clip.create_model_and_transforms, name)
+        self.tokenizer = _load(open_clip.get_tokenizer, name)
 
     @classmethod
-    def from_pretrained(cls, pretrained_model_name_or_path=None, *args, **kwargs):
+    def from_pretrained(cls, pretrained_model_name_or_path=None, **kwargs):
         """Load one of Imageomics' checkpoints by name (see `CHECKPOINTS`); other ids or
-        paths use the usual Hub loader."""
+        paths use the usual Hub loader. OpenCLIP's Hub loader accepts ``cache_dir``."""
         if pretrained_model_name_or_path is None:
-            return cls()
+            return cls(_load=hub_loader(kwargs, supported=("cache_dir",)))
         name = str(pretrained_model_name_or_path)
         if name.removeprefix("hf-hub:").startswith("imageomics/bioclip-2"):
-            return cls(BioCLIP2Config(model_name=name.removeprefix("hf-hub:")))
-        return super().from_pretrained(pretrained_model_name_or_path, *args, **kwargs)
+            return cls(BioCLIP2Config(model_name=name.removeprefix("hf-hub:")),
+                       _load=hub_loader(kwargs, supported=("cache_dir",)))
+        return super().from_pretrained(pretrained_model_name_or_path, **kwargs)
 
     @property
     def device(self) -> torch.device:
