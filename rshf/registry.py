@@ -4,6 +4,10 @@ from importlib import import_module
 
 
 GTLOC_CHECKPOINT = "dshatwell23/gtloc"
+# Official Prithvi-EO-2.0 releases (Apache-2.0), loaded from their own repositories.
+PRITHVI2_CHECKPOINTS = tuple(
+    f"ibm-nasa-geospatial/Prithvi-EO-2.0-{size}" for size in ("tiny-TL", "100M-TL", "300M", "300M-TL", "600M", "600M-TL")
+)
 
 _ARCHITECTURES = {
     "bioclip": "bioclip.BioCLIP",
@@ -20,6 +24,7 @@ _ARCHITECTURES = {
     "gtloc": "gtloc.GTLoc",
     "presto": "presto.Presto",
     "prithvi": "prithvi.Prithvi",
+    "prithvi2": "prithvi2.PrithviEO2",
     "prom3e": "prom3e.ProM3E",
     "range": "range.RANGE",
     "rcme": "rcme.RCME",

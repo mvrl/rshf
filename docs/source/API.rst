@@ -24,6 +24,7 @@ The following modules expose the primary model classes:
 - ``rshf.gtloc``
 - ``rshf.presto``
 - ``rshf.prithvi``
+- ``rshf.prithvi2``
 - ``rshf.prom3e``
 - ``rshf.range``
 - ``rshf.rcme``

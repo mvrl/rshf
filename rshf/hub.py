@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Optional, Union
 
-from .registry import GTLOC_CHECKPOINT, _model_class
+from .registry import GTLOC_CHECKPOINT, PRITHVI2_CHECKPOINTS, _model_class
 
 
 _COLLECTION = "MVRL/remote-sensing-foundation-models-664e8fcd67d8ca8c03f42d00"
@@ -19,6 +19,7 @@ def list_pretrained(query: str = "") -> list[str]:
     query = query.lower()
     ids = [item.item_id for item in get_collection(_COLLECTION).items if item.item_type == "model"]
     ids.append(GTLOC_CHECKPOINT)
+    ids.extend(PRITHVI2_CHECKPOINTS)
     return [repo_id for repo_id in dict.fromkeys(ids) if query in repo_id.lower()]
 
 

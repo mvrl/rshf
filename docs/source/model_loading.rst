@@ -68,6 +68,9 @@ Per-model loading reference
    * - Prithvi
      - ``from rshf.prithvi import Prithvi``
      - ``model = Prithvi.from_pretrained("<hf-repo-id>")``
+   * - Prithvi-EO-2.0
+     - ``from rshf.prithvi2 import PrithviEO2``
+     - ``model = PrithviEO2.from_pretrained("ibm-nasa-geospatial/Prithvi-EO-2.0-300M")``
    * - ProM3E
      - ``from rshf.prom3e import ProM3E``
      - ``model = ProM3E.from_pretrained("<hf-repo-id>")``

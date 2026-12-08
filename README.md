@@ -69,6 +69,7 @@ Each row lists the inputs rshf can embed with that model; click a check mark to 
 |[DinoV3 Sat](./rshf/dinov3_sat/README.md)|[✓](./rshf/dinov3_sat/README.md#overhead-image)||||||arXiv'25|[cite](./rshf/dinov3_sat/README.md#citation)|
 |[Presto](./rshf/presto/README.md)|[✓](./rshf/presto/README.md#overhead-image)|||||pixel time series|arXiv'23|[cite](./rshf/presto/README.md#citation)|
 |[Prithvi](./rshf/prithvi/README.md)|[✓](./rshf/prithvi/README.md#overhead-image)|||||multi-temporal|arXiv'23|[cite](./rshf/prithvi/README.md#citation)|
+|[Prithvi-EO-2.0](./rshf/prithvi2/README.md)|[✓](./rshf/prithvi2/README.md#overhead-image)|||||multi-temporal, date, location|arXiv'24|[cite](./rshf/prithvi2/README.md#citation)|
 |[RVSA](./rshf/rvsa/README.md)|[✓](./rshf/rvsa/README.md#overhead-image)||||||TGRS'22|[cite](./rshf/rvsa/README.md#citation)|
 |[SatMAE](./rshf/satmae/README.md)|[✓](./rshf/satmae/README.md#overhead-image)||||||NeurIPS'22|[cite](./rshf/satmae/README.md#citation)|
 |[SatMAE++](./rshf/satmaepp/README.md)|[✓](./rshf/satmaepp/README.md#overhead-image)||||||CVPR'24|[cite](./rshf/satmaepp/README.md#citation)|
@@ -151,6 +152,17 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
   author={Jakubik, Johannes and Roy, Sujit and Phillips, CE and Fraccaro, Paolo and Godwin, Denys and Zadrozny, Bianca and Szwarcman, Daniela and Gomes, Carlos and Nyirjesy, Gabby and Edwards, Blair and others},
   journal={arXiv preprint arXiv:2310.18660},
   year={2023}
+}
+```
+</details>
+<details><summary>Prithvi-EO-2.0</summary>
+
+```bibtex
+@article{szwarcman2024prithvi,
+  title={{Prithvi-EO-2.0}: A Versatile Multi-Temporal Foundation Model for Earth Observation Applications},
+  author={Szwarcman, Daniela and Roy, Sujit and Fraccaro, Paolo and G{\'i}slason, {\TH}orsteinn El{\'i} and Blumenstiel, Benedikt and Ghosal, Rinki and de Oliveira, Pedro Henrique and de Sousa Almeida, Jo{\~a}o Lucas and Sedona, Rocco and Kang, Yanghui and Chakraborty, Srija and Wang, Sizhe and Kumar, Ankur and Truong, Myscon and Godwin, Denys and Lee, Hyunho and Hsu, Chia-Yu and Akbari Asanjan, Ata and Mujeci, Besart and Keenan, Trevor and Ar{\'e}volo, Paulo and Li, Wenwen and Alemohammad, Hamed and Olofsson, Pontus and Hain, Christopher and Kennedy, Robert and Zadrozny, Bianca and Cavallaro, Gabriele and Watson, Campbell and Maskey, Manil and Ramachandran, Rahul and Bernabe Moreno, Juan},
+  journal={arXiv preprint arXiv:2412.02732},
+  year={2024}
 }
 ```
 </details>
