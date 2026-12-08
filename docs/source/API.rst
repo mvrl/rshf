@@ -19,6 +19,7 @@ The following modules expose the primary model classes:
 - ``rshf.croma``
 - ``rshf.dinov3``
 - ``rshf.dinov3_sat``
+- ``rshf.dynamic_map``
 - ``rshf.geoclap``
 - ``rshf.geoclip``
 - ``rshf.gtloc``

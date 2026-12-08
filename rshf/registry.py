@@ -64,6 +64,7 @@ _ARCHITECTURES = {
     "croma": "croma.CROMA",
     "dinov3": "dinov3.DINOv3",
     "dinov3_sat": "dinov3_sat.Dinov3_Sat",
+    "dynamic_map": "dynamic_map.DynamicMap",
     "geoclap": "geoclap.GeoCLAP",
     "geoclip": "geoclip.GeoCLIP",
     "gtloc": "gtloc.GTLoc",

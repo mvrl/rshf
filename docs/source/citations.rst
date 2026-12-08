@@ -32,6 +32,9 @@ source tree. The table below points to those model-specific references.
    * - DinoV3 Sat
      -
      - ``rshf/dinov3_sat/README.md``
+   * - Dynamic Map
+     - CVPR'20
+     - ``rshf/dynamic_map/README.md``
    * - GeoCLAP
      - BMVC'23
      - ``rshf/geoclap/README.md``
