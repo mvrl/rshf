@@ -14,6 +14,9 @@ source tree. The table below points to those model-specific references.
    * - BioCLIP
      - CVPR'24
      - ``rshf/bioclip/README.md``
+   * - BioCLIP 2
+     - NeurIPS'25
+     - ``rshf/bioclip2/README.md``
    * - Climplicit
      - ICLRW'25
      - ``rshf/climplicit/README.md``
@@ -23,6 +26,9 @@ source tree. The table below points to those model-specific references.
    * - CROMA
      - NeurIPS'23
      - ``rshf/croma/README.md``
+   * - DINOv3
+     - arXiv'25
+     - ``rshf/dinov3/README.md``
    * - DinoV3 Sat
      -
      - ``rshf/dinov3_sat/README.md``
@@ -41,6 +47,9 @@ source tree. The table below points to those model-specific references.
    * - Prithvi
      -
      - ``rshf/prithvi/README.md``
+   * - Prithvi-EO-2.0
+     - arXiv'24
+     - ``rshf/prithvi2/README.md``
    * - ProM3E
      - CVPR'26
      - ``rshf/prom3e/README.md``
@@ -56,6 +65,9 @@ source tree. The table below points to those model-specific references.
    * - Sat2Cap
      - EarthVision'24
      - ``rshf/sat2cap/README.md``
+   * - Sat2Sound
+     - EarthVision'26
+     - ``rshf/sat2sound/README.md``
    * - SatClip
      - AAAI'25
      - ``rshf/satclip/README.md``
@@ -67,10 +79,13 @@ source tree. The table below points to those model-specific references.
      - ``rshf/satmaepp/README.md``
    * - ScaleMAE
      - ICCV'23
-     - ``rshf/scalemae/README.MD``
+     - ``rshf/scalemae/README.md``
    * - SenCLIP
      - WACV'25
      - ``rshf/senclip/README.md``
+   * - SigLIP 2
+     - arXiv'25
+     - ``rshf/siglip2/README.md``
    * - SINR
      - ICML'23
      - ``rshf/sinr/README.md``
@@ -80,6 +95,9 @@ source tree. The table below points to those model-specific references.
    * - TaxaBind
      - WACV'25
      - ``rshf/taxabind/README.md``
+   * - TTE
+     - ECCV'26
+     - ``rshf/tte/README.md``
 
 Model collection
 ----------------

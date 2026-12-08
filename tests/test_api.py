@@ -15,7 +15,7 @@ import torch
 
 import rshf
 from rshf.presto import Presto
-from rshf.registry import _model_class
+from rshf.registry import BIOCLIP2_CHECKPOINTS, DINOV3_CHECKPOINTS, PRITHVI2_CHECKPOINTS, SIGLIP2_CHECKPOINTS, _model_class
 from rshf.satmae import SatMAE, SatMAEConfig
 from rshf.sinr import SINR
 
@@ -56,7 +56,15 @@ assert ssl._create_default_https_context is factory
             SimpleNamespace(item_id="MVRL/satmae-images", item_type="dataset"),
             SimpleNamespace(item_id="MVRL/presto", item_type="model"),
         ]
-        self.assertEqual(rshf.list_pretrained(), ["MVRL/SatMAE", "MVRL/presto", "dshatwell23/gtloc"])
+        self.assertEqual(
+            rshf.list_pretrained(),
+            ["MVRL/SatMAE", "MVRL/presto", "dshatwell23/gtloc", *PRITHVI2_CHECKPOINTS,
+             *DINOV3_CHECKPOINTS, *SIGLIP2_CHECKPOINTS, *BIOCLIP2_CHECKPOINTS, "MVRL/sat2sound"],
+        )
+        for query, count in (("dinov3", 10), ("siglip2", 17), ("bioclip-2", 2), ("sat2sound", 1)):
+            with self.subTest(query=query):
+                self.assertEqual(len(rshf.list_pretrained(query)), count)
+        self.assertEqual(rshf.list_pretrained("prithvi-eo-2.0-300m-tl"), ["ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL"])
         self.assertEqual(rshf.list_pretrained("GTLOC"), ["dshatwell23/gtloc"])
         self.assertEqual(rshf.list_pretrained("sAtMaE"), ["MVRL/SatMAE"])
         self.assertEqual(rshf.list_pretrained("missing"), [])

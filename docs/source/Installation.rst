@@ -4,6 +4,8 @@ Installation
 Install from PyPI
 -----------------
 
+rshf 0.3.0 requires Python 3.12 or newer.
+
 .. code-block:: bash
 
    pip install rshf

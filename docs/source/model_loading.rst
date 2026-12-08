@@ -35,6 +35,9 @@ Per-model loading reference
    * - BioCLIP
      - ``from rshf.bioclip import BioCLIP``
      - ``model = BioCLIP()``
+   * - BioCLIP 2
+     - ``from rshf.bioclip2 import BioCLIP2``
+     - ``model = BioCLIP2.from_pretrained("imageomics/bioclip-2")``
    * - Climplicit
      - ``from rshf.climplicit import Climplicit``
      - ``model = Climplicit.from_pretrained("<hf-repo-id>")``
@@ -44,6 +47,9 @@ Per-model loading reference
    * - CROMA
      - ``from rshf.croma import CROMA``
      - ``model = CROMA.from_pretrained("<hf-repo-id>")``
+   * - DINOv3
+     - ``from rshf.dinov3 import DINOv3``
+     - ``model = DINOv3.from_pretrained("facebook/dinov3-vitl16-pretrain-lvd1689m")`` (gated: request access on Hugging Face first; see ``rshf/dinov3/README.md``)
    * - DinoV3 Sat
      - ``from rshf.dinov3_sat import Dinov3_Sat``
      - ``model = Dinov3_Sat.from_pretrained("<hf-repo-id>")``
@@ -62,6 +68,9 @@ Per-model loading reference
    * - Prithvi
      - ``from rshf.prithvi import Prithvi``
      - ``model = Prithvi.from_pretrained("<hf-repo-id>")``
+   * - Prithvi-EO-2.0
+     - ``from rshf.prithvi2 import PrithviEO2``
+     - ``model = PrithviEO2.from_pretrained("ibm-nasa-geospatial/Prithvi-EO-2.0-300M")``
    * - ProM3E
      - ``from rshf.prom3e import ProM3E``
      - ``model = ProM3E.from_pretrained("<hf-repo-id>")``
@@ -80,6 +89,9 @@ Per-model loading reference
    * - Sat2Cap
      - ``from rshf.sat2cap import Sat2Cap``
      - ``model = Sat2Cap.from_pretrained("<hf-repo-id>")``
+   * - Sat2Sound
+     - ``from rshf.sat2sound import Sat2Sound``
+     - ``model = Sat2Sound.from_pretrained("MVRL/sat2sound", variant="bingmap_withmeta")``
    * - SatClip
      - ``from rshf.satclip import SatClip``
      - ``model = SatClip.from_pretrained("<hf-repo-id>")``
@@ -101,6 +113,9 @@ Per-model loading reference
    * - SenCLIP
      - ``from rshf.senclip import SenCLIP``
      - ``model = SenCLIP.from_pretrained("<hf-repo-id>")``
+   * - SigLIP 2
+     - ``from rshf.siglip2 import SigLIP2``
+     - ``model = SigLIP2.from_pretrained("google/siglip2-base-patch16-224")``
    * - SINR
      - ``from rshf.sinr import SINR``
      - ``model = SINR.from_pretrained("<hf-repo-id>")``
@@ -110,6 +125,9 @@ Per-model loading reference
    * - TaxaBind
      - ``from rshf.taxabind import TaxaBind``
      - ``model = TaxaBind(config)``
+   * - TTE
+     - ``from rshf.tte import TTE``
+     - ``model = TTE.from_pretrained("MVRL/TTE")``
 
 Additional CLIP exports
 -----------------------

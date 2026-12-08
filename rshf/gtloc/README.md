@@ -38,4 +38,13 @@ The standalone export contains the learned encoders and the frozen vision backbo
 
 David G. Shatwell, Ishan Rajendrakumar Dave, Sirnam Swetha, and Mubarak Shah. *GT-Loc: Unifying When and Where in Images Through a Joint Embedding Space*. ICCV 2025, pp. 1–11. [Paper](https://arxiv.org/abs/2507.10473)
 
+```bib
+@inproceedings{shatwell2025gtloc,
+  title={GT-Loc: Unifying When and Where in Images Through a Joint Embedding Space},
+  author={Shatwell, David G. and Dave, Ishan Rajendrakumar and Swetha, Sirnam and Shah, Mubarak},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year={2025}
+}
+```
+
 The authors release GT-Loc under CC BY-NC 4.0. This adaptation uses the rshf GeoCLIP layers and the Transformers vision encoder, and adds checkpoint loading and preprocessing for standalone inference. The upstream license is included with the module. [License](./LICENSE) · [Upstream source](https://github.com/dshatwell23/gtloc/tree/6e7d9d2745d15a101b3b4dd05151807af77831ea)
