@@ -14,6 +14,9 @@ source tree. The table below points to those model-specific references.
    * - BioCLIP
      - CVPR'24
      - ``rshf/bioclip/README.md``
+   * - BioCLIP 2
+     - NeurIPS'25
+     - ``rshf/bioclip2/README.md``
    * - Climplicit
      - ICLRW'25
      - ``rshf/climplicit/README.md``

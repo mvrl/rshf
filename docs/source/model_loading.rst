@@ -35,6 +35,9 @@ Per-model loading reference
    * - BioCLIP
      - ``from rshf.bioclip import BioCLIP``
      - ``model = BioCLIP()``
+   * - BioCLIP 2
+     - ``from rshf.bioclip2 import BioCLIP2``
+     - ``model = BioCLIP2.from_pretrained("imageomics/bioclip-2")``
    * - Climplicit
      - ``from rshf.climplicit import Climplicit``
      - ``model = Climplicit.from_pretrained("<hf-repo-id>")``
