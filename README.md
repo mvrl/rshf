@@ -77,6 +77,7 @@ Each row lists the inputs rshf can embed with that model; click a check mark to 
 |[SatMAE++](./rshf/satmaepp/README.md)|[✓](./rshf/satmaepp/README.md#overhead-image)||||||CVPR'24|[cite](./rshf/satmaepp/README.md#citation)|
 |[ScaleMAE](./rshf/scalemae/README.md)|[✓](./rshf/scalemae/README.md#overhead-image)||||||ICCV'23|[cite](./rshf/scalemae/README.md#citation)|
 |[Climplicit](./rshf/climplicit/README.md)|||[✓](./rshf/climplicit/README.md#location)|||month|ICLRW'25|[cite](./rshf/climplicit/README.md#citation)|
+|[Dynamic Map](./rshf/dynamic_map/README.md)|||[✓](./rshf/dynamic_map/README.md#location)|||[time, place features](./rshf/dynamic_map/README.md#place-features)|CVPR'20|[cite](./rshf/dynamic_map/README.md#citation)|
 |[GeoCLIP](./rshf/geoclip/README.md)||(✓)|[✓](./rshf/geoclip/README.md#location)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
 |[GT-Loc](./rshf/gtloc/README.md)||[✓](./rshf/gtloc/README.md)|[✓](./rshf/gtloc/README.md)|||time of day/year|ICCV'25|[cite](./rshf/gtloc/README.md#citation-and-license)|
 |[RANGE](./rshf/range/README.md)|||[✓](./rshf/range/README.md#location)||||CVPR'25|[cite](./rshf/range/README.md#citation)|
@@ -228,6 +229,18 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
   author={Dollinger, Johannes and Robert, Damien and Plekhanova, Elena and Drees, Lukas and Wegner, Jan Dirk},
   journal={International Conference on Learning Representations (ICLR) Workshops},
   year={2025}
+}
+```
+</details>
+<details><summary>Dynamic Map</summary>
+
+```bibtex
+@inproceedings{salem2020dynamic,
+  title={Learning a Dynamic Map of Visual Appearance},
+  author={Salem, Tawfiq and Workman, Scott and Jacobs, Nathan},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year={2020},
+  doi={10.1109/CVPR42600.2020.01245}
 }
 ```
 </details>

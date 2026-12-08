@@ -53,6 +53,9 @@ Per-model loading reference
    * - DinoV3 Sat
      - ``from rshf.dinov3_sat import Dinov3_Sat``
      - ``model = Dinov3_Sat.from_pretrained("<hf-repo-id>")``
+   * - Dynamic Map
+     - ``from rshf.dynamic_map import DynamicMap``
+     - ``model = DynamicMap.from_pretrained("MVRL/dynamic-map-repro")``
    * - GeoCLAP
      - ``from rshf.geoclap import GeoCLAP``
      - ``model = GeoCLAP.from_pretrained("<hf-repo-id>")``
