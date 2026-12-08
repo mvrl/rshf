@@ -44,6 +44,9 @@ source tree. The table below points to those model-specific references.
    * - Prithvi
      -
      - ``rshf/prithvi/README.md``
+   * - Prithvi-EO-2.0
+     - arXiv'24
+     - ``rshf/prithvi2/README.md``
    * - ProM3E
      - CVPR'26
      - ``rshf/prom3e/README.md``
