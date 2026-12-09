@@ -42,6 +42,7 @@ The following modules expose the primary model classes:
 - ``rshf.streetclip``
 - ``rshf.taxabind``
 - ``rshf.tte``
+- ``rshf.workman2015``
 
 See :doc:`model_loading` for load snippets and :doc:`functions` for helper
 functions.

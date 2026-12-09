@@ -98,6 +98,9 @@ source tree. The table below points to those model-specific references.
    * - TTE
      - ECCV'26
      - ``rshf/tte/README.md``
+   * - Workman 2015
+     - ICCV'15
+     - ``rshf/workman2015/README.md``
 
 Model collection
 ----------------

@@ -91,6 +91,7 @@ Each row lists the inputs rshf can embed with that model; click a check mark to 
 |[SenCLIP](./rshf/senclip/README.md)|[✓](./rshf/senclip/README.md#overhead-image)|||[✓](./rshf/senclip/README.md#text)|||WACV'25|[cite](./rshf/senclip/README.md#citation)|
 |[StreetCLIP](./rshf/streetclip/README.md)||[✓](./rshf/streetclip/README.md#ground-image)||[✓](./rshf/streetclip/README.md#text)|||arXiv'23|[cite](./rshf/streetclip/README.md#citation)|
 |[TaxaBind](./rshf/taxabind/README.md)|[✓](./rshf/taxabind/README.md#overhead-image)|[✓](./rshf/taxabind/README.md#ground-image)|[✓](./rshf/taxabind/README.md#location)|[✓](./rshf/taxabind/README.md#text)|[✓](./rshf/taxabind/README.md#audio)|[environment](./rshf/taxabind/README.md#environment)|WACV'25|[cite](./rshf/taxabind/README.md#citation)|
+|[Workman 2015](./rshf/workman2015/README.md)|[✓](./rshf/workman2015/README.md#overhead-image)|[✓](./rshf/workman2015/README.md#ground-image)|||||ICCV'15|[cite](./rshf/workman2015/README.md#citation)|
 
 #### General-purpose encoders
 Not specific to geospatial data; included because they are common baselines and building blocks for the models above.
@@ -403,6 +404,19 @@ Please cite the paper of each model you use. Copy the BibTeX below (click a mode
   booktitle={Winter Conference on Applications of Computer Vision},
   year={2025},
   organization={IEEE/CVF}
+}
+```
+</details>
+<details><summary>Workman 2015</summary>
+
+```bibtex
+@inproceedings{workman2015wide,
+  title={Wide-Area Image Geolocalization with Aerial Reference Imagery},
+  author={Workman, Scott and Souvenir, Richard and Jacobs, Nathan},
+  booktitle={Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages={3961--3969},
+  year={2015},
+  doi={10.1109/ICCV.2015.451}
 }
 ```
 </details>
