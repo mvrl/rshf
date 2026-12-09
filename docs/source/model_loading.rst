@@ -130,7 +130,7 @@ Per-model loading reference
      - ``model = TTE.from_pretrained("MVRL/TTE")``
    * - Workman 2015
      - ``from rshf.workman2015 import Workman2015``
-     - ``model = Workman2015.from_pretrained("MVRL/workman2015-modern")``
+     - ``model = Workman2015.from_pretrained("MVRL/workman2015-repro")``
 
 Additional CLIP exports
 -----------------------

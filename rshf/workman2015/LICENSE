@@ -1,7 +1,7 @@
 Licensing for Workman et al. (ICCV 2015) / Deeply Found (`rshf.workman2015`)
 
-- Code in `rshf/workman2015/` and newly trained PyTorch checkpoints
-  (`MVRL/workman2015-repro`, `MVRL/workman2015-modern`): Apache License 2.0
+- Code in `rshf/workman2015/` and newly trained PyTorch reproduction checkpoint
+  (`MVRL/workman2015-repro`): Apache License 2.0
   (https://www.apache.org/licenses/LICENSE-2.0).
 - Converted legacy Caffe weights (`MVRL/workman2015-legacy`, converted from
   https://github.com/scottworkman/deeplyfound): Creative Commons

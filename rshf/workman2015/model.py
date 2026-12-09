@@ -111,7 +111,7 @@ class Workman2015(nn.Module, PyTorchModelHubMixin):
         >>> import torch
         >>> from PIL import Image
         >>> from rshf.workman2015 import Workman2015
-        >>> model = Workman2015.from_pretrained("MVRL/workman2015-modern").eval()
+        >>> model = Workman2015.from_pretrained("MVRL/workman2015-repro").eval()
         >>> img = Image.new("RGB", (256, 256))
         >>> with torch.no_grad():
         ...     g_emb = model.encode_ground(model.preprocess_ground(img))
