@@ -58,7 +58,7 @@ Per-model loading reference
      - ``model = GeoCLAP.from_pretrained("<hf-repo-id>")``
    * - GeoCLIP
      - ``from rshf.geoclip import GeoCLIP``
-     - ``model = GeoCLIP.from_pretrained("<hf-repo-id>")``
+     - ``model = GeoCLIP.from_pretrained("MVRL/geoclip-location-encoder")`` (location), or ``GeoCLIP.from_pretrained("VicenteVivanco/geoclip-geolocation")`` (location and ``encode_image``)
    * - GT-Loc
      - ``from rshf.gtloc import GTLoc``
      - ``model = GTLoc.from_pretrained()``

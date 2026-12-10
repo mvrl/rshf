@@ -8,6 +8,11 @@ from transformers import PretrainedConfig
 
 from .._config import ConfigInput, as_config
 
+# The authors' own Hub release of the full model (image MLP + location encoder, MIT).
+AUTHOR_REPO = "VicenteVivanco/geoclip-geolocation"
+_AUTHOR_MODEL_TYPE = "geoclip-geolocation"
+_HUB_OPTIONS = ("revision", "token", "cache_dir", "local_files_only", "force_download")
+
 # Constants
 A1 = 1.340264
 A2 = -0.081106
@@ -109,13 +114,50 @@ class LocationEncoderCapsule(nn.Module):
         x = self.head(x)
         return x
 
+class GeoCLIPImageEncoder(nn.Module):
+    """GeoCLIP's image encoder: a frozen CLIP ViT-L/14 image tower followed by a trained MLP.
+
+    `backbone` is either {"repo_id": ..., "revision": ...}, which downloads the CLIP weights, or
+    {"vision_config": {...}}, which builds a randomly initialised tower (for tests).
+    """
+    def __init__(self, backbone, out_dim=512, hub_options=None):
+        super().__init__()
+        from transformers import CLIPImageProcessor, CLIPVisionConfig, CLIPVisionModelWithProjection
+
+        if "repo_id" in backbone:
+            options = dict(hub_options or {}, revision=backbone.get("revision"))
+            self.clip = CLIPVisionModelWithProjection.from_pretrained(backbone["repo_id"], **options)
+            self.processor = CLIPImageProcessor.from_pretrained(backbone["repo_id"], **options)
+        else:
+            self.clip = CLIPVisionModelWithProjection(CLIPVisionConfig(**backbone["vision_config"]))
+            size = self.clip.config.image_size
+            self.processor = CLIPImageProcessor(size={"shortest_edge": size}, crop_size={"height": size, "width": size})
+        self.clip.requires_grad_(False)
+        dim = self.clip.config.projection_dim
+        self.mlp = nn.Sequential(nn.Linear(dim, dim), nn.ReLU(), nn.Linear(dim, out_dim))
+
+    def forward(self, images):
+        """Embed a PIL image, a list of PIL images, or a (B, 3, H, W) tensor of pixel values
+        already preprocessed with `self.processor`."""
+        if torch.is_tensor(images):
+            pixel_values = images
+        else:
+            pixel_values = self.processor(images=images, return_tensors="pt")["pixel_values"]
+        param = next(self.clip.parameters())
+        pixel_values = pixel_values.to(device=param.device, dtype=param.dtype)
+        x = self.clip(pixel_values=pixel_values).image_embeds
+        return self.mlp(x)
+
+
 class GeoCLIPConfig(PretrainedConfig):
-    def __init__(self, sigma=None, input_size=2, encoded_size=256, dim=512):
+    def __init__(self, sigma=None, input_size=2, encoded_size=256, dim=512, image_backbone=None):
         super().__init__()
         self.sigma = sigma
         self.input_size = input_size
         self.encoded_size = encoded_size
         self.dim = dim
+        # None: location encoder only. Otherwise see `GeoCLIPImageEncoder`.
+        self.image_backbone = image_backbone
     
     def from_dict(self, config_dict):
         for key, value in config_dict.items():
@@ -123,14 +165,25 @@ class GeoCLIPConfig(PretrainedConfig):
         return self
 
 
+def _read_json(path):
+    import json
+
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 class LocationEncoder(nn.Module, PyTorchModelHubMixin):
-    def __init__(self, config: ConfigInput):
+    def __init__(self, config: ConfigInput, *, _hub_options=None):
         """
         Example Usage:
         >>> from rshf.geoclip import GeoCLIP
-        >>> model = GeoCLIP.from_pretrained("rshf/geoclip")
-        >>> locs = torch.FloatTensor([[-80.0, 40.0]]) # Lon/Lat
+        >>> model = GeoCLIP.from_pretrained("MVRL/geoclip-location-encoder")
+        >>> locs = torch.FloatTensor([[38.6, -90.2]]) # Lat/Lon
         >>> embeddings = model(locs)
+
+        Location and image encoders from the authors' release
+        >>> model = GeoCLIP.from_pretrained("VicenteVivanco/geoclip-geolocation")
+        >>> image_embeddings = model.encode_image(images)  # PIL image(s)
 
         Define GeoCLIP model from scratch
         >>> from rshf.geoclip import GeoCLIP, GeoCLIPConfig
@@ -143,6 +196,78 @@ class LocationEncoder(nn.Module, PyTorchModelHubMixin):
 
         for i, s in enumerate(self.config.sigma):
             self.add_module('LocEnc' + str(i), LocationEncoderCapsule(sigma=s, input_size=self.config.input_size, encoded_size=self.config.encoded_size, dim=self.config.dim))
+
+        backbone = getattr(self.config, "image_backbone", None)
+        self.image_encoder = None
+        if backbone is not None:
+            self.image_encoder = GeoCLIPImageEncoder(backbone, out_dim=self.config.dim, hub_options=_hub_options)
+
+    @classmethod
+    def from_pretrained(cls, pretrained_model_name_or_path, **kwargs):
+        """Load an rshf checkpoint (for example "MVRL/geoclip-location-encoder"), or the
+        authors' full release "VicenteVivanco/geoclip-geolocation", which adds the image encoder."""
+        source = str(pretrained_model_name_or_path)
+        config = cls._author_config(source, kwargs)
+        if config is None:
+            return super().from_pretrained(pretrained_model_name_or_path, **kwargs)
+        return cls._from_author_release(source, config, kwargs)
+
+    @staticmethod
+    def _file(source, filename, kwargs):
+        import os
+
+        if os.path.isdir(source):
+            return os.path.join(source, filename)
+        from huggingface_hub import hf_hub_download
+
+        options = {k: kwargs[k] for k in _HUB_OPTIONS if k in kwargs}
+        return hf_hub_download(source, filename, **options)
+
+    @classmethod
+    def _author_config(cls, source, kwargs):
+        """The config of the authors' full release, or None for any other checkpoint."""
+        if source != AUTHOR_REPO:
+            import os
+
+            if not os.path.isfile(os.path.join(source, "config.json")):
+                return None
+        config = _read_json(cls._file(source, "config.json", kwargs))
+        return config if config.get("model_type") == _AUTHOR_MODEL_TYPE else None
+
+    @classmethod
+    def _from_author_release(cls, source, config, kwargs):
+        from safetensors.torch import load_file
+
+        unsupported = kwargs.keys() - set(_HUB_OPTIONS)
+        if unsupported:
+            raise TypeError(f"Unsupported options for {source}: {', '.join(sorted(unsupported))}")
+        model = cls(
+            # A plain dict, so that save_pretrained() writes every field to config.json.
+            {"sigma": config["sigma"], "input_size": 2, "encoded_size": 256, "dim": config["embedding_dim"],
+             "image_backbone": dict(config["backbone"])},
+            _hub_options={k: v for k, v in kwargs.items() if k != "revision"},
+        )
+        state = {}
+        for key, value in load_file(cls._file(source, "model.safetensors", kwargs)).items():
+            if key.startswith("location_encoder."):
+                state[key[len("location_encoder."):]] = value
+            elif key.startswith("image_encoder.mlp."):
+                state[key] = value
+        missing, unexpected = model.load_state_dict(state, strict=False)
+        missing = [k for k in missing if not k.startswith("image_encoder.clip.")]
+        if missing or unexpected:
+            raise RuntimeError(f"{source} does not match GeoCLIP: missing {missing}, unexpected {unexpected}")
+        return model.eval()
+
+    def encode_image(self, images):
+        """Embed a PIL image, a list of PIL images, or a (B, 3, 224, 224) tensor of CLIP-preprocessed
+        pixel values. Returns unnormalised (B, dim) embeddings, like `forward` does for locations."""
+        if self.image_encoder is None:
+            raise ValueError(
+                f"This GeoCLIP checkpoint has no image encoder. Load {AUTHOR_REPO!r} instead, "
+                "which includes both encoders."
+            )
+        return self.image_encoder(images)
 
     def forward(self, location):
         location = equal_earth_projection(location)

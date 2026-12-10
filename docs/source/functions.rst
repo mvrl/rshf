@@ -103,6 +103,21 @@ Configuration class for constructing ``GeoCLIP`` from scratch.
    config = GeoCLIPConfig(sigma=[2, 4], input_size=2, encoded_size=256, dim=512)
    model = GeoCLIP(config)
 
+``GeoCLIP.encode_image``
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Embeds ground-level photos with GeoCLIP's image encoder (frozen CLIP ViT-L/14
+plus a trained MLP) into the same 512-d space as the location encoder. Only
+checkpoints that include the image encoder have it, such as the authors'
+release ``VicenteVivanco/geoclip-geolocation``; other checkpoints raise a
+``ValueError``.
+
+.. code-block:: python
+
+   model = GeoCLIP.from_pretrained("VicenteVivanco/geoclip-geolocation")
+   image_emb = model.encode_image(images)  # PIL image(s) or CLIP-preprocessed pixel values
+   location_emb = model(torch.tensor([[38.6, -90.2]]))  # (lat, lon)
+
 TaxaBind helper methods
 -----------------------
 
