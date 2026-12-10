@@ -139,6 +139,12 @@ class LocationEncoder(nn.Module, PyTorchModelHubMixin):
         """
         super(LocationEncoder, self).__init__()
         self.config = as_config(config)
+        # The authors' own release (VicenteVivanco/geoclip-location-encoder) stores only `sigma` and
+        # `embedding_dim`; the other sizes are GeoCLIP's fixed defaults.
+        for name, default in (("input_size", 2), ("encoded_size", 256),
+                              ("dim", getattr(self.config, "embedding_dim", 512))):
+            if not hasattr(self.config, name):
+                setattr(self.config, name, default)
         self.n = len(self.config.sigma)
 
         for i, s in enumerate(self.config.sigma):
