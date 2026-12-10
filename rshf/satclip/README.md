@@ -1,6 +1,6 @@
 ## SatClip
 
-SatCLIP embeds locations (and Sentinel-2 images) into a shared 256-d space, trained contrastively on the S2-100K dataset. rshf loads Microsoft's original releases from the Hugging Face Hub ([`microsoft/SatCLIP-*`](https://huggingface.co/models?other=arxiv:2311.17179), MIT licence; code at [microsoft/satclip](https://github.com/microsoft/satclip), MIT). Each release has a location encoder (spherical harmonics with L = 10 or 40, plus a SIREN) and the image encoder it was trained with: ResNet18, ResNet50 or ViT-S/16, with 13 Sentinel-2 bands, initialised from SSL4EO-S12 MoCo weights. `MVRL/satclip-loc-enc-vit16-l40` is a copy of the ViT16-L40 location encoder alone.
+SatCLIP embeds locations (and Sentinel-2 images) into a shared 256-d space, trained contrastively on the S2-100K dataset. rshf loads Microsoft's original releases from the Hugging Face Hub ([`microsoft/SatCLIP-*`](https://huggingface.co/models?other=arxiv:2311.17179), MIT licence; code at [microsoft/satclip](https://github.com/microsoft/satclip), MIT). Each release has a location encoder (spherical harmonics with L = 10 or 40, plus a SIREN) and the image encoder it was trained with: ResNet18, ResNet50 or ViT-S/16, with 13 Sentinel-2 bands, initialised from SSL4EO-S12 MoCo weights. `MVRL/satclip-loc-enc-vit16-l40`, which earlier rshf versions documented, still loads. It is the ViT16-L40 location encoder alone, with its float64 weights stored as float32, so its embeddings differ from the original's by up to about 4e-8 relative. New code should use the `microsoft/` IDs, which match the authors' code exactly.
 
 ### Citation
 
@@ -26,10 +26,10 @@ Each example runs as-is; replace the random inputs with your data. Any of the si
 import torch
 from rshf.satclip import SatClip
 
-model = SatClip.from_pretrained("MVRL/satclip-loc-enc-vit16-l40")
-locs = torch.tensor([[-90.2, 38.6]]).double()  # (lon, lat) in degrees
+model = SatClip.from_pretrained("microsoft/SatCLIP-ViT16-L40")
+locs = torch.tensor([[-90.2, 38.6]])  # (lon, lat) in degrees
 with torch.no_grad():
-    emb = model(locs)
+    emb = model.encode_location(locs)
 print(emb.shape)  # torch.Size([1, 256])
 ```
 
