@@ -113,5 +113,27 @@ class TaxaBindAudioTests(unittest.TestCase):
         self.assertEqual(FakeProcessor.calls[0], ("from_pretrained", "laion/clap-htsat-unfused"))
 
 
+class GeoCLIPConfigSaveTests(unittest.TestCase):
+    def test_config_object_round_trip(self):
+        import json
+        import tempfile
+
+        from rshf.geoclip import GeoCLIP, GeoCLIPConfig
+
+        locs = torch.tensor([[38.6, -90.2], [-33.9, 151.2]])
+        for config in (GeoCLIPConfig(sigma=[1, 16], encoded_size=32, dim=64),
+                       {"sigma": [1, 16], "input_size": 2, "encoded_size": 32, "dim": 64}):
+            with self.subTest(config=type(config).__name__):
+                model = GeoCLIP(config).eval()
+                with tempfile.TemporaryDirectory() as folder:
+                    model.save_pretrained(folder)
+                    with open(f"{folder}/config.json") as f:
+                        saved = json.load(f)
+                    loaded = GeoCLIP.from_pretrained(folder)
+                self.assertEqual((saved["sigma"], saved["encoded_size"], saved["dim"]), ([1, 16], 32, 64))
+                with torch.no_grad():
+                    self.assertTrue(torch.equal(loaded(locs), model(locs)))
+
+
 if __name__ == "__main__":
     unittest.main()
