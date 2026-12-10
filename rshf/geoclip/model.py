@@ -1,3 +1,5 @@
+import inspect
+
 import torch
 import torch.nn as nn
 from typing import Optional
@@ -138,6 +140,12 @@ class LocationEncoder(nn.Module, PyTorchModelHubMixin):
         >>> model = GeoCLIP(config)
         """
         super(LocationEncoder, self).__init__()
+        if isinstance(config, PretrainedConfig):
+            # The Hub mixin saves a PretrainedConfig object with dataclasses.asdict() under
+            # transformers 5, which drops GeoCLIP's own fields, and not at all under transformers 4.
+            # Record those fields as a plain dict instead, so that save_pretrained() can reload.
+            fields = list(inspect.signature(GeoCLIPConfig.__init__).parameters)[1:]
+            self._hub_mixin_config = {name: getattr(config, name) for name in fields if hasattr(config, name)}
         self.config = as_config(config)
         self.n = len(self.config.sigma)
 
