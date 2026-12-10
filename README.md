@@ -80,7 +80,7 @@ Each row lists the inputs rshf can embed with that model; click a check mark to 
 |[GeoCLIP](./rshf/geoclip/README.md)||(✓)|[✓](./rshf/geoclip/README.md#location)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
 |[GT-Loc](./rshf/gtloc/README.md)||[✓](./rshf/gtloc/README.md)|[✓](./rshf/gtloc/README.md)|||time of day/year|ICCV'25|[cite](./rshf/gtloc/README.md#citation-and-license)|
 |[RANGE](./rshf/range/README.md)|||[✓](./rshf/range/README.md#location)||||CVPR'25|[cite](./rshf/range/README.md#citation)|
-|[SatClip](./rshf/satclip/README.md)|(✓)||[✓](./rshf/satclip/README.md#location)||||AAAI'25|[cite](./rshf/satclip/README.md#citation)|
+|[SatClip](./rshf/satclip/README.md)|[✓](./rshf/satclip/README.md#overhead-image)||[✓](./rshf/satclip/README.md#location)||||AAAI'25|[cite](./rshf/satclip/README.md#citation)|
 |[SINR](./rshf/sinr/README.md)|||[✓](./rshf/sinr/README.md#location)||||ICML'23|[cite](./rshf/sinr/README.md#citation)|
 |[TTE](./rshf/tte/README.md)|||[✓](./rshf/tte/README.md#location)||||ECCV'26|[cite](./rshf/tte/README.md#citation)|
 |[GeoCLAP](./rshf/geoclap/README.md)|(✓)|||(✓)|[✓](./rshf/geoclap/README.md#audio)||BMVC'23|[cite](./rshf/geoclap/README.md#citation)|

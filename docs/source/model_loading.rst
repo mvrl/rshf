@@ -94,7 +94,7 @@ Per-model loading reference
      - ``model = Sat2Sound.from_pretrained("MVRL/sat2sound", variant="bingmap_withmeta")``
    * - SatClip
      - ``from rshf.satclip import SatClip``
-     - ``model = SatClip.from_pretrained("<hf-repo-id>")``
+     - ``model = SatClip.from_pretrained("microsoft/SatCLIP-ViT16-L40")``
    * - SatMAE
      - ``from rshf.satmae import SatMAE``
      - ``model = SatMAE.from_pretrained("MVRL/satmae-vitlarge-fmow-pretrain-800")``

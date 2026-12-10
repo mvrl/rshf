@@ -1,3 +1,7 @@
+import re
+from pathlib import Path
+from typing import Optional
+
 from torch import nn
 import math
 import torch
@@ -5,7 +9,7 @@ import torch.nn.functional as F
 from einops import rearrange
 import numpy as np
 from .spherical_harmonics import SphericalHarmonics
-from huggingface_hub import PyTorchModelHubMixin
+from huggingface_hub import PyTorchModelHubMixin, hf_hub_download
 from transformers import PretrainedConfig
 
 
@@ -125,20 +129,130 @@ def get_neural_network(input_dim, num_classes=256, dim_hidden=512, num_layers=2)
         )
 
 class LocationEncoder(nn.Module):
-    def __init__(self):
+    def __init__(self, legendre_polys=40, embed_dim=256):
         super().__init__()
-        self.posenc = get_positional_encoding()
-        self.nnet = get_neural_network(self.posenc.embedding_dim)
+        self.posenc = get_positional_encoding(legendre_polys)
+        self.nnet = get_neural_network(self.posenc.embedding_dim, num_classes=embed_dim)
 
     def forward(self, x):
         x = self.posenc(x)
         return self.nnet(x)
 
+
+# SatCLIP's Sentinel-2 image encoders: timm models with 13 input bands, initialised from
+# SSL4EO-S12 MoCo weights and trained with SatCLIP (microsoft/satclip, model.py).
+VISION_ENCODERS = {
+    "resnet18": "resnet18",
+    "resnet50": "resnet50",
+    "vit16": "vit_small_patch16_224",
+}
+
+# Microsoft's releases on the Hugging Face Hub (MIT): repository -> checkpoint file.
+CHECKPOINTS = {
+    f"microsoft/SatCLIP-{vision}-L{L}": f"satclip-{vision.lower()}-l{L}.ckpt"
+    for vision in ("ResNet18", "ResNet50", "ViT16") for L in (10, 40)
+}
+
+# Sentinel-2 bands of the image encoder, in order. SatCLIP was trained on 12-band L2A
+# images (S2-100K) with B10 inserted as a band of zeros.
+S2_BANDS = ("B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B10", "B11", "B12")
+B10_INDEX = S2_BANDS.index("B10")
+
+
 class SatClip(nn.Module, PyTorchModelHubMixin):
-    def __init__(self):
+    """SatCLIP location encoder and, optionally, its Sentinel-2 image encoder.
+
+    ``SatClip()`` (and ``MVRL/satclip-loc-enc-vit16-l40``) is the location encoder only.
+    ``SatClip.from_pretrained("microsoft/SatCLIP-ViT16-L40")`` loads one of Microsoft's
+    six releases (``CHECKPOINTS``) with both encoders.
+
+    Args:
+        vision_encoder: ``None`` (location only), ``"resnet18"``, ``"resnet50"`` or ``"vit16"``.
+        legendre_polys: spherical-harmonic degree L of the location encoder (10 or 40).
+        embed_dim: size of the shared embedding space.
+    """
+
+    def __init__(self, vision_encoder: Optional[str] = None, legendre_polys: int = 40, embed_dim: int = 256):
         super().__init__()
-        self.location = LocationEncoder()
+        self.location = LocationEncoder(legendre_polys, embed_dim)
         self.location = self.location.double()
-    
+        if vision_encoder is not None:
+            if vision_encoder not in VISION_ENCODERS:
+                raise ValueError(f"vision_encoder must be one of {sorted(VISION_ENCODERS)} or None, got {vision_encoder!r}")
+            import timm
+
+            self.visual = timm.create_model(
+                VISION_ENCODERS[vision_encoder], pretrained=False, in_chans=len(S2_BANDS), num_classes=embed_dim,
+            )
+
     def forward(self, x):
         return self.location(x)
+
+    def encode_location(self, coords):
+        """Embed ``(lon, lat)`` coordinates in degrees, shape ``(B, 2)``. Returns float64 ``(B, embed_dim)``."""
+        return self.location(coords.double())
+
+    def encode_image(self, images):
+        """Embed preprocessed Sentinel-2 images, shape ``(B, 13, H, W)`` (see ``preprocess``).
+
+        The ViT-16 encoder takes 224 x 224 pixels; the ResNets were trained on 256 x 256 crops.
+        Returns ``(B, embed_dim)``, not normalised (as in SatCLIP's ``encode_image``).
+        """
+        if not hasattr(self, "visual"):
+            raise RuntimeError(
+                "This SatClip has no image encoder. Load one of the microsoft/SatCLIP-* checkpoints, "
+                "e.g. SatClip.from_pretrained('microsoft/SatCLIP-ViT16-L40')."
+            )
+        weight = next(self.visual.parameters())
+        return self.visual(images.to(device=weight.device, dtype=weight.dtype))
+
+    @staticmethod
+    def preprocess(images):
+        """Scale Sentinel-2 L2A digital numbers as in SatCLIP's training: divide by 10000, B10 = 0.
+
+        ``images``: tensor ``(B, 12, H, W)`` with bands B01-B09, B8A, B11, B12 in the order of
+        ``S2_BANDS`` without B10 (the S2-100K layout), or ``(B, 13, H, W)`` in ``S2_BANDS`` order.
+        B10 is set to zero either way, because SatCLIP was trained with a zero B10.
+        """
+        images = torch.as_tensor(images).float() / 10000.0
+        if images.shape[1] == len(S2_BANDS) - 1:
+            zeros = images.new_zeros(images.shape[0], 1, *images.shape[2:])
+            return torch.cat([images[:, :B10_INDEX], zeros, images[:, B10_INDEX:]], dim=1)
+        if images.shape[1] == len(S2_BANDS):
+            images = images.clone()
+            images[:, B10_INDEX] = 0
+            return images
+        raise ValueError(f"Expected 12 or 13 Sentinel-2 bands in dimension 1, got shape {tuple(images.shape)}")
+
+    @classmethod
+    def from_pretrained(cls, pretrained_model_name_or_path, *, revision=None, cache_dir=None,
+                        local_files_only=False, token=None, **kwargs):
+        """Load ``MVRL/satclip-loc-enc-vit16-l40`` (location only), one of Microsoft's
+        ``microsoft/SatCLIP-*`` releases or a local SatCLIP ``.ckpt`` file (both encoders),
+        or a model saved with ``save_pretrained``."""
+        name = str(pretrained_model_name_or_path)
+        if name in CHECKPOINTS and not Path(name).exists():
+            if kwargs:
+                raise TypeError(f"Unsupported options for the official weights: {', '.join(kwargs)}")
+            name = hf_hub_download(name, CHECKPOINTS[name], revision=revision, cache_dir=cache_dir,
+                                   local_files_only=local_files_only, token=token)
+        if name.endswith(".ckpt") and Path(name).is_file():
+            return cls._from_lightning_checkpoint(name)
+        return super().from_pretrained(
+            pretrained_model_name_or_path, revision=revision, cache_dir=cache_dir,
+            local_files_only=local_files_only, token=token, **kwargs,
+        )
+
+    @classmethod
+    def _from_lightning_checkpoint(cls, path):
+        ckpt = torch.load(path, map_location="cpu", weights_only=True)
+        hparams = ckpt["hyper_parameters"]
+        match = re.fullmatch(r"moco_(resnet18|resnet50|vit16)", str(hparams["vision_layers"]))
+        if (match is None or hparams.get("le_type") != "sphericalharmonics" or hparams.get("pe_type") != "siren"
+                or hparams.get("capacity") != 512 or hparams.get("num_hidden_layers") != 2):
+            raise ValueError(f"Unsupported SatCLIP checkpoint {path}: {hparams}")
+        model = cls(vision_encoder=match[1], legendre_polys=hparams["legendre_polys"], embed_dim=hparams["embed_dim"])
+        prefixes = ("model.visual.", "model.location.")
+        state = {key[len("model."):]: value for key, value in ckpt["state_dict"].items() if key.startswith(prefixes)}
+        model.load_state_dict(state, strict=True)
+        return model.eval()
