@@ -77,7 +77,7 @@ Each row lists the inputs rshf can embed with that model; click a check mark to 
 |[SatMAE++](./rshf/satmaepp/README.md)|[✓](./rshf/satmaepp/README.md#overhead-image)||||||CVPR'24|[cite](./rshf/satmaepp/README.md#citation)|
 |[ScaleMAE](./rshf/scalemae/README.md)|[✓](./rshf/scalemae/README.md#overhead-image)||||||ICCV'23|[cite](./rshf/scalemae/README.md#citation)|
 |[Climplicit](./rshf/climplicit/README.md)|||[✓](./rshf/climplicit/README.md#location)|||month|ICLRW'25|[cite](./rshf/climplicit/README.md#citation)|
-|[GeoCLIP](./rshf/geoclip/README.md)||(✓)|[✓](./rshf/geoclip/README.md#location)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
+|[GeoCLIP](./rshf/geoclip/README.md)||[✓](./rshf/geoclip/README.md#ground-image)|[✓](./rshf/geoclip/README.md#location)||||NeurIPS'23|[cite](./rshf/geoclip/README.md#citation)|
 |[GT-Loc](./rshf/gtloc/README.md)||[✓](./rshf/gtloc/README.md)|[✓](./rshf/gtloc/README.md)|||time of day/year|ICCV'25|[cite](./rshf/gtloc/README.md#citation-and-license)|
 |[RANGE](./rshf/range/README.md)|||[✓](./rshf/range/README.md#location)||||CVPR'25|[cite](./rshf/range/README.md#citation)|
 |[SatClip](./rshf/satclip/README.md)|(✓)||[✓](./rshf/satclip/README.md#location)||||AAAI'25|[cite](./rshf/satclip/README.md#citation)|
