@@ -24,7 +24,7 @@ GeoCLIP location encoder. Each example runs as-is; replace the random inputs wit
 import torch
 from rshf.geoclip import GeoCLIP
 
-model = GeoCLIP.from_pretrained("MVRL/geoclip-location-encoder")
+model = GeoCLIP.from_pretrained("MVRL/geoclip-location-encoder")  # or the authors' "VicenteVivanco/geoclip-location-encoder"
 locs = torch.tensor([[38.6, -90.2]])  # (lat, lon) in degrees
 with torch.no_grad():
     emb = model(locs)
