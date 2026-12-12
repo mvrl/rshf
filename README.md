@@ -59,6 +59,30 @@ TaxaBind, use configuration-based construction. [Model loading guide](https://rs
 GT-Loc embeds images, times, and coordinates. Load the authors’ release with
 `rshf.from_pretrained("gtloc", "dshatwell23/gtloc")`. [GT-Loc examples and license](./rshf/gtloc/README.md)
 
+### Model Context Protocol (MCP)
+
+Install the optional server from this checkout with `pip install '.[mcp]'`.
+For a stdio client that uses `mcpServers`, use the following configuration.
+If the client cannot find `rshf-mcp`, use the absolute path to the executable
+in your Python environment.
+
+```json
+{
+  "mcpServers": {
+    "rshf": { "command": "rshf-mcp" }
+  }
+}
+```
+
+Try asking: “Which SatMAE checkpoints are available, and how do I embed an RGB image?”
+
+- `list_architectures()` lists supported names offline.
+- `get_model_guide(architecture)` reads the bundled model README offline.
+- `list_pretrained(query="")` contacts Hugging Face and filters checkpoint IDs
+  by substring. A match does not guarantee compatibility with an architecture.
+
+The server is read-only. It does not load weights or run inference.
+
 ### Models
 
 Each row lists the inputs rshf can embed with that model; click a check mark to see how to load that model for that input. **(✓)** means the paper's model also takes that input, but rshf does not load that encoder yet. To cite a model, click **cite** in its row, see [Citing](#citing) below, or use [CITATIONS.bib](./CITATIONS.bib).
