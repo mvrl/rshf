@@ -97,12 +97,15 @@ def list_architectures() -> list[str]:
     return sorted(_ARCHITECTURES)
 
 
-def _model_class(name: str) -> type:
+def _model_target(name: str) -> str:
     try:
-        target = _ARCHITECTURES[name.lower()]
+        return _ARCHITECTURES[name.lower()]
     except KeyError:
         raise ValueError(
             f"Unknown architecture {name!r}. Choose from {', '.join(list_architectures())}."
         ) from None
-    module, class_name = target.split(".")
+
+
+def _model_class(name: str) -> type:
+    module, class_name = _model_target(name).split(".")
     return getattr(import_module(f".{module}", __package__), class_name)
